@@ -600,6 +600,15 @@ function loadGameScenario(idx) {
     document.getElementById("gameScenarioText").textContent = scenario.text;
     document.getElementById("crowdReveal").classList.add("hidden");
     
+    const imgEl = document.getElementById("gameScenarioImg");
+    if (imgEl) {
+        if (idx === 1) {
+            imgEl.src = "assets/sneaker_trend_pressure.png";
+        } else {
+            imgEl.src = "assets/hallway_peer_pressure.png";
+        }
+    }
+    
     // Generate choice buttons
     const choicesBox = document.getElementById("gameChoices");
     choicesBox.innerHTML = "";
@@ -1057,6 +1066,32 @@ function updateRadarChart() {
     const dangerText = document.getElementById("dangerLevelText");
     dangerText.textContent = `${desc} (${score.toFixed(1)})`;
     dangerText.style.color = colorClass;
+
+    // Update Minh Peer Pressure Relationship Graph (SIN Graph)
+    const vectorS = document.getElementById("vector-S");
+    const vectorI = document.getElementById("vector-I");
+    const vectorN = document.getElementById("vector-N");
+    
+    if (vectorS) {
+        vectorS.style.strokeWidth = `${Math.max(1, radarData.S * 2)}px`;
+        vectorS.style.stroke = `rgba(59, 130, 246, ${0.2 + (radarData.S * 0.16)})`;
+    }
+    if (vectorI) {
+        vectorI.style.strokeWidth = `${Math.max(1, radarData.I * 2)}px`;
+        vectorI.style.stroke = `rgba(6, 182, 212, ${0.2 + (radarData.I * 0.16)})`;
+    }
+    if (vectorN) {
+        vectorN.style.strokeWidth = `${Math.max(1, radarData.N * 2)}px`;
+        vectorN.style.stroke = `rgba(239, 68, 68, ${0.2 + (radarData.N * 0.16)})`;
+    }
+
+    // Dynamic circle sizes on the relationship nodes
+    const nodeS = document.querySelector(".node-S");
+    const nodeI = document.querySelector(".node-I");
+    const nodeN = document.querySelector(".node-N");
+    if (nodeS) nodeS.setAttribute("r", 15 + (radarData.S * 2));
+    if (nodeI) nodeI.setAttribute("r", 15 + (radarData.I * 2));
+    if (nodeN) nodeN.setAttribute("r", 15 + (radarData.N * 2));
 }
 
 
@@ -1175,14 +1210,22 @@ function setupCanvasSignature() {
    PHASE 8: ADAPTATION FOLDING & POWER OFF
    ========================================================================== */
 document.getElementById("btnPowerOff").addEventListener("click", () => {
-    // Simulated blackout transition
-    const shell = document.getElementById("appShell");
-    shell.style.transition = "all 0.8s ease";
-    shell.style.filter = "brightness(0)";
+    const fade = document.getElementById("cinematicFadeOverlay");
+    if (fade) {
+        fade.classList.remove("hidden");
+        // Force reflow
+        fade.offsetWidth;
+        fade.classList.add("show");
+    }
     playSynthSound('buzzer');
     
     setTimeout(() => {
-        shell.style.filter = "brightness(1)";
+        if (fade) {
+            fade.classList.remove("show");
+            setTimeout(() => {
+                fade.classList.add("hidden");
+            }, 1500);
+        }
     }, 4000);
 });
 

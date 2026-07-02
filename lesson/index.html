@@ -197,44 +197,53 @@
 
                                 <!-- SlideType: poll (Game Scenarios Phase 3) -->
                                 <div class="workspace-sub hidden" id="sub-workspace-poll">
-                                    <div class="game-stage-container">
-                                        <div class="game-hud-sidebar">
-                                            <div class="game-timer-box">
-                                                <svg class="circular-timer-svg" viewBox="0 0 100 100">
-                                                    <circle cx="50" cy="50" r="45" class="timer-track" />
-                                                    <circle cx="50" cy="50" r="45" class="timer-bar" id="gameTimerBar" />
-                                                </svg>
-                                                <span class="timer-countdown-text" id="gameCountdownText">5s</span>
-                                            </div>
-                                            <div class="game-progress-dots" id="gameProgress">
-                                                <span class="dot active"></span>
-                                                <span class="dot"></span>
-                                                <span class="dot"></span>
-                                            </div>
-                                            <div class="game-status-log">
-                                                <span class="log-heading"><i data-lucide="terminal"></i> HỆ THỐNG AN NINH</span>
-                                                <p id="gameSysLog">IM LẶNG TUYỆT ĐỐI. Khóa thiết bị thảo luận. Ra quyết định độc lập trên phiếu (C1-B).</p>
+                                    <div class="game-stage-container visual-split-grid">
+                                        <!-- Column 1: Illustrated visual scene (60% width) -->
+                                        <div class="game-visual-column">
+                                            <div class="visual-art-frame">
+                                                <img id="gameScenarioImg" src="assets/hallway_peer_pressure.png" alt="Scenario Peer Pressure" class="scenario-art-image" />
                                             </div>
                                         </div>
-                                        <div class="game-question-body">
-                                            <div class="game-scenario-header">
-                                                <span class="badge-scenario" id="gameScenarioId">TÌNH HUỐNG SCN-2</span>
-                                                <h2 id="gameScenarioText">Tình huống đang tải...</h2>
+                                        <!-- Column 2: UI Controls and Questions (40% width) -->
+                                        <div class="game-interactive-column">
+                                            <div class="game-hud-sidebar">
+                                                <div class="game-timer-box">
+                                                    <svg class="circular-timer-svg" viewBox="0 0 100 100">
+                                                        <circle cx="50" cy="50" r="45" class="timer-track" />
+                                                        <circle cx="50" cy="50" r="45" class="timer-bar" id="gameTimerBar" />
+                                                    </svg>
+                                                    <span class="timer-countdown-text" id="gameCountdownText">5s</span>
+                                                </div>
+                                                <div class="game-progress-dots" id="gameProgress">
+                                                    <span class="dot active"></span>
+                                                    <span class="dot"></span>
+                                                    <span class="dot"></span>
+                                                </div>
+                                                <div class="game-status-log">
+                                                    <span class="log-heading"><i data-lucide="terminal"></i> HỆ THỐNG AN NINH</span>
+                                                    <p id="gameSysLog">IM LẶNG TUYỆT ĐỐI. Khóa thiết bị thảo luận. Ra quyết định độc lập trên phiếu (C1-B).</p>
+                                                </div>
                                             </div>
-                                            <div class="game-choices-layout" id="gameChoices">
-                                                <!-- Dynamic options buttons -->
-                                            </div>
-                                            
-                                            <!-- Pressure Score reveal overlay -->
-                                            <div class="crowd-reveal-overlay hidden" id="crowdReveal">
-                                                <div class="reveal-inner">
-                                                    <span class="danger-title"><i data-lucide="users"></i> TÍN HIỆU ÁP LỰC ĐÁM ĐÔNG CỰC ĐẠI:</span>
-                                                    <div class="reveal-percentage-bar">
-                                                        <div class="reveal-fill" id="revealFill" style="width: 0%"></div>
-                                                        <span class="reveal-percentage-text" id="revealPctText">85%</span>
+                                            <div class="game-question-body">
+                                                <div class="game-scenario-header">
+                                                    <span class="badge-scenario" id="gameScenarioId">TÌNH HUỐNG SCN-2</span>
+                                                    <h2 id="gameScenarioText">Tình huống đang tải...</h2>
+                                                </div>
+                                                <div class="game-choices-layout" id="gameChoices">
+                                                    <!-- Dynamic options buttons -->
+                                                </div>
+                                                
+                                                <!-- Pressure Score reveal overlay -->
+                                                <div class="crowd-reveal-overlay hidden" id="crowdReveal">
+                                                    <div class="reveal-inner">
+                                                        <span class="danger-title"><i data-lucide="users"></i> TÍN HIỆU ÁP LỰC ĐÁM ĐÔNG CỰC ĐẠI:</span>
+                                                        <div class="reveal-percentage-bar">
+                                                            <div class="reveal-fill" id="revealFill" style="width: 0%"></div>
+                                                            <span class="reveal-percentage-text" id="revealPctText">85%</span>
+                                                        </div>
+                                                        <p class="reveal-desc" id="revealDescText">Mọi người chọn hùa theo nói tục để thể hiện.</p>
+                                                        <button class="hud-action-btn" id="btnNextScenario">Tiến hành tình huống tiếp theo <i data-lucide="chevron-right"></i></button>
                                                     </div>
-                                                    <p class="reveal-desc" id="revealDescText">Mọi người chọn hùa theo nói tục để thể hiện.</p>
-                                                    <button class="hud-action-btn" id="btnNextScenario">Tiến hành tình huống tiếp theo <i data-lucide="chevron-right"></i></button>
                                                 </div>
                                             </div>
                                         </div>
@@ -346,24 +355,59 @@
 
                                 <!-- SlideType: radar (Radar chart Phase 6) -->
                                 <div class="workspace-sub hidden" id="sub-workspace-radar">
-                                    <div class="radar-analysis-container">
-                                        <div class="radar-case-description">
-                                            <h3><i data-lucide="file-text"></i> Hồ sơ Chuyên án: Minh Bị Kéo</h3>
-                                            <p class="case-text">
-                                                Minh đang bị kéo bởi nhóm bạn thân <strong>S=5</strong>, ngồi sát cạnh hàng ngày <strong>I=4</strong>, và <strong>N=2</strong> bạn rủ.
-                                            </p>
-                                            <div class="radar-hud-stats">
-                                                <div class="stat-indicator">
-                                                    <span class="label">Cực lực kéo nguy hại:</span>
-                                                    <span class="val highlight-orange" id="dangerLevelText">TRUNG BÌNH (9.0)</span>
-                                                </div>
-                                            </div>
-                                            <div class="group-decision-input">
-                                                <label for="groupConclusion">BẢN KẾT LUẬN ĐIỀU TRA NHÓM (C2-C):</label>
-                                                <textarea id="groupConclusion" rows="3" placeholder="Nhóm đề xuất can thiệp tại biến số nào? Minh cần làm gì?"></textarea>
+                                    <div class="radar-analysis-container visual-split-grid">
+                                        <!-- Column 1: Character Relationship Graph & Vectors (60% width) -->
+                                        <div class="relationship-graph-column">
+                                            <h3><i data-lucide="network"></i> Sơ đồ Lực Kéo Mối Quan Hệ (SIN Graph)</h3>
+                                            <p class="panel-desc">Sự truyền dẫn lực kéo từ bạn bè hướng đến tâm điểm Minh (cường độ cập nhật theo Radar).</p>
+                                            
+                                            <div class="relationship-graph-wrapper">
+                                                <svg class="rel-graph-svg" id="relGraphSvg" viewBox="0 0 300 300">
+                                                    <!-- Vector path lines with markers pointing to center -->
+                                                    <defs>
+                                                        <marker id="arrow-head" viewBox="0 0 10 10" refX="28" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444" />
+                                                        </marker>
+                                                        <marker id="arrow-head-blue" viewBox="0 0 10 10" refX="28" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6" />
+                                                        </marker>
+                                                        <marker id="arrow-head-cyan" viewBox="0 0 10 10" refX="28" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#06b6d4" />
+                                                        </marker>
+                                                    </defs>
+
+                                                    <!-- Vector Cords pointing to Minh (150, 150) -->
+                                                    <!-- S line (from 150, 45) -->
+                                                    <line x1="150" y1="55" x2="150" y2="132" class="rel-vector-arrow arrow-S" id="vector-S" marker-end="url(#arrow-head-blue)" />
+                                                    <!-- I line (from 250, 205) -->
+                                                    <line x1="250" y1="205" x2="162" y2="158" class="rel-vector-arrow arrow-I" id="vector-I" marker-end="url(#arrow-head-cyan)" />
+                                                    <!-- N line (from 50, 205) -->
+                                                    <line x1="50" y1="205" x2="138" y2="158" class="rel-vector-arrow arrow-N" id="vector-N" marker-end="url(#arrow-head)" />
+
+                                                    <!-- Node 1: Nhóm bạn thân (Strength) -->
+                                                    <circle cx="150" cy="45" r="22" class="rel-node node-S" />
+                                                    <text x="150" y="49" class="rel-node-initial">S</text>
+                                                    <text x="150" y="80" class="rel-node-name">Bạn thân chơi cùng</text>
+
+                                                    <!-- Node 2: Độ gần (Immediacy) -->
+                                                    <circle cx="250" cy="205" r="22" class="rel-node node-I" />
+                                                    <text x="250" y="209" class="rel-node-initial">I</text>
+                                                    <text x="250" y="240" class="rel-node-name">Bạn ngồi cùng bàn</text>
+
+                                                    <!-- Node 3: Số lượng (Number) -->
+                                                    <circle cx="50" cy="205" r="22" class="rel-node node-N" />
+                                                    <text x="50" y="209" class="rel-node-initial">N</text>
+                                                    <text x="50" y="240" class="rel-node-name">Nhóm 15 người hùa</text>
+
+                                                    <!-- Center Node: Minh -->
+                                                    <circle cx="150" cy="150" r="28" class="rel-node-center" />
+                                                    <image href="assets/minh_pressure_graph.png" x="125" y="125" height="50" width="50" clip-path="inset(0px round 25px)" />
+                                                    <text x="150" y="195" class="rel-node-center-label">Thám tử Minh (Con rối)</text>
+                                                </svg>
                                             </div>
                                         </div>
-                                        
+
+                                        <!-- Column 2: Interactive Radar & stats (40% width) -->
                                         <div class="radar-chart-area">
                                             <h4>BẢN ĐỒ RADAR LỰC KÉO (SIN)</h4>
                                             <p class="desc">Kéo các nút tròn S, I, N trên trục (thang điểm 1-5) để phản ánh lực kéo thực tế tác động lên Minh.</p>
@@ -386,6 +430,17 @@
                                                     <circle cx="219" cy="190" r="7" class="radar-handle" id="handle-I" />
                                                     <circle cx="81" cy="190" r="7" class="radar-handle" id="handle-N" />
                                                 </svg>
+                                            </div>
+
+                                            <div class="radar-hud-stats">
+                                                <div class="stat-indicator">
+                                                    <span class="label">Chỉ số lực kéo nguy hại:</span>
+                                                    <span class="val highlight-orange" id="dangerLevelText">TRUNG BÌNH (9.0)</span>
+                                                </div>
+                                            </div>
+                                            <div class="group-decision-input">
+                                                <label for="groupConclusion">BẢN KẾT LUẬN ĐIỀU TRA NHÓM (C2-C):</label>
+                                                <textarea id="groupConclusion" rows="3" placeholder="Nhóm đề xuất can thiệp tại biến số nào? Minh cần làm gì?"></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -610,6 +665,13 @@
                 </div>
             </aside>
         </div>
+    </div>
+
+    <!-- Cinematic Neon Fadeout Overlay -->
+    <div class="cinematic-fade-overlay hidden" id="cinematicFadeOverlay">
+        <div class="fadeout-ring"></div>
+        <div class="fadeout-logo"><i data-lucide="shield-off"></i></div>
+        <span class="fadeout-text">HỆ THỐNG ĐÃ TẮT</span>
     </div>
 
     <!-- Background Audio Elements -->
