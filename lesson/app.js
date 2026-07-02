@@ -129,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Fetch configuration JSON
 function fetchLessonData() {
-    fetch('lesson.json')
+    fetch('lesson.json?v=2.2')
         .then(response => response.json())
         .then(data => {
             lessonData = data;
@@ -697,7 +697,7 @@ document.getElementById("btnNextScenario").addEventListener("click", () => {
 });
 
 function showGameConclusion() {
-    const pane = document.getElementById("pane-phase-3");
+    const pane = document.getElementById("sub-workspace-poll");
     pane.innerHTML = `
         <div class="visual-challenge-container" style="grid-template-columns: 1fr;">
             <div class="investigation-report-panel" style="max-width: 600px; margin: 0 auto; text-align: center;">
