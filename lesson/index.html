@@ -65,15 +65,24 @@
                             
                             <!-- TEMPLATE: Pre-Lesson Welcome Screen -->
                             <div class="slide-pane hidden" id="template-pre-welcome">
-                                <div class="welcome-hero-container">
-                                    <div class="welcome-logo-glow">
-                                        <i data-lucide="shield-alert" class="welcome-shield-icon"></i>
+                                <div class="welcome-hero-container visual-split-grid">
+                                    <!-- Left Column: HQ Briefing Illustration (60% width) -->
+                                    <div class="game-visual-column">
+                                        <div class="visual-art-frame">
+                                            <img src="assets/nova_hq_briefing.png" alt="Nova Detective HQ Briefing" class="scenario-art-image" />
+                                        </div>
                                     </div>
-                                    <h1 class="welcome-title">ĐỘI THÁM TỬ TƯ DUY NOVA</h1>
-                                    <p class="welcome-subtitle">KÍCH HOẠT CHUYÊN ÁN: KẺ GIẬT DÂY VÔ HÌNH (8.004)</p>
-                                    <div class="welcome-hud-status">
-                                        <span class="status-indicator"><i data-lucide="shield"></i> HỆ THỐNG AN NINH: SẴN SÀNG</span>
-                                        <span class="status-indicator"><i data-lucide="wifi"></i> KẾT NỐI BẰNG CHỨNG: ONLINE</span>
+                                    <!-- Right Column: Welcome HUD Details (40% width) -->
+                                    <div class="welcome-hud-details" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 15px; height: 100%;">
+                                        <div class="welcome-logo-glow">
+                                            <i data-lucide="shield-alert" class="welcome-shield-icon"></i>
+                                        </div>
+                                        <h1 class="welcome-title" style="font-size: 22px; line-height: 1.3;">ĐỘI THÁM TỬ TƯ DUY NOVA</h1>
+                                        <p class="welcome-subtitle" style="font-size: 11px; margin-bottom: 10px;">CHUYÊN ÁN: KẺ GIẬT DÂY VÔ HÌNH (8.004)</p>
+                                        <div class="welcome-hud-status" style="flex-direction: column; gap: 8px;">
+                                            <span class="status-indicator"><i data-lucide="shield"></i> HỆ THỐNG AN NINH: SẴN SÀNG</span>
+                                            <span class="status-indicator"><i data-lucide="wifi"></i> KẾT NỐI BẰNG CHỨNG: ONLINE</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
