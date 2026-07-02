@@ -2056,3 +2056,264 @@ input, textarea {
 .intervention-text {
     color: var(--color-yellow);
 }
+
+/* 2-Row Projector Header */
+.projector-hud-header-rows {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+.hud-header-row-1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--color-blue);
+    letter-spacing: 0.15em;
+    text-shadow: 0 0 5px rgba(59, 130, 246, 0.4);
+}
+
+.hud-header-row-2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: 0.03em;
+}
+
+/* Pre-Lesson Welcome Screen */
+.welcome-hero-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.welcome-logo-glow {
+    width: 80px;
+    height: 80px;
+    background: rgba(37, 99, 235, 0.1);
+    border: 2px solid var(--color-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--glow-blue);
+    margin-bottom: 25px;
+    animation: welcomePulse 2s infinite alternate;
+}
+
+.welcome-shield-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--color-blue);
+}
+
+.welcome-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.welcome-subtitle {
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    color: var(--color-cyan);
+    margin-bottom: 30px;
+}
+
+.welcome-hud-status {
+    display: flex;
+    gap: 20px;
+}
+
+.welcome-hud-status .status-indicator {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 6px 14px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+@keyframes welcomePulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 10px rgba(37, 99, 235, 0.3); }
+    100% { transform: scale(1.05); box-shadow: 0 0 25px rgba(37, 99, 235, 0.7); }
+}
+
+/* Stage Introduction Hero */
+.stage-intro-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    padding: 30px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.stage-glitch-badge {
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--color-yellow);
+    background: rgba(234, 179, 8, 0.1);
+    border: 1px solid rgba(234, 179, 8, 0.3);
+    padding: 6px 16px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    letter-spacing: 0.1em;
+}
+
+.stage-intro-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--color-cyan);
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+    text-shadow: var(--glow-cyan);
+}
+
+.stage-intro-subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+}
+
+.stage-radar-line {
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-cyan), transparent);
+    animation: radarLineSweep 2s infinite alternate;
+}
+
+@keyframes radarLineSweep {
+    0% { width: 50px; opacity: 0.4; }
+    100% { width: 250px; opacity: 1; }
+}
+
+/* Universal Activity Info Overlay */
+.activity-info-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(4, 6, 10, 0.95);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: overlayFadeIn 0.3s ease;
+    border-radius: 16px;
+}
+
+.info-overlay-inner {
+    width: 75%;
+    max-width: 600px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-glow);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.info-badge {
+    font-family: 'Fira Code', monospace;
+    font-size: 10px;
+    color: var(--color-cyan);
+    border: 1px solid var(--color-cyan);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.info-overlay-inner h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+.info-bullets-list {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.info-bullet-item {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    display: flex;
+    gap: 12px;
+}
+
+.info-bullet-item::before {
+    content: '▶';
+    color: var(--color-cyan);
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+.info-footer-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-style: italic;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    width: 100%;
+    padding-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+@keyframes overlayFadeIn {
+    0% { opacity: 0; transform: scale(0.98); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* Debrief Sub containers */
+.debrief-sub {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.workspace-sub {
+    width: 100%;
+    height: 100%;
+}

@@ -123,6 +123,7 @@ function playSynthSound(type) {
 document.addEventListener("DOMContentLoaded", () => {
     fetchLessonData();
     setupGlobalEventListeners();
+    setupRadarEventListeners();
     setupCanvasSignature();
 });
 
@@ -142,23 +143,25 @@ function fetchLessonData() {
         });
 }
 
+let currentSlideIndex = 0;
+
 function initializeUI() {
     generateStepperDots();
-    goToPhase(1);
+    goToSlide(0);
     startMasterTimer();
     
     // Set static lesson values in header
     document.querySelector('.logo-text span').textContent = `CHUYÊN ÁN: ${lessonData.lesson_info.title.toUpperCase()} (${lessonData.lesson_info.code})`;
 }
 
-// Generate the stepper indicator top dots
+// Generate the stepper indicator top dots (for the 8 core phases)
 function generateStepperDots() {
     const container = document.getElementById("phaseStepper");
     container.innerHTML = "";
-    for (let i = 1; i <= totalPhases; i++) {
+    for (let i = 1; i <= 8; i++) {
         const dot = document.createElement("span");
         dot.className = "step-dot";
-        dot.title = `Phase ${i}: ${lessonData.phases[i-1].name}`;
+        dot.title = `Phase ${i}`;
         dot.addEventListener("click", () => {
             getAudioContext();
             goToPhase(i);
@@ -167,71 +170,222 @@ function generateStepperDots() {
     }
 }
 
-// Main Navigation Controller
+// Navigate to the first slide matching a phase index
 function goToPhase(phaseIndex) {
-    if (phaseIndex < 1 || phaseIndex > totalPhases) return;
+    const firstSlideIdx = lessonData.slides.findIndex(s => s.phaseId === phaseIndex);
+    if (firstSlideIdx !== -1) {
+        goToSlide(firstSlideIdx);
+    }
+}
+
+// Main Navigation Controller
+function goToSlide(slideIndex) {
+    if (!lessonData.slides || slideIndex < 0 || slideIndex >= lessonData.slides.length) return;
+    
+    currentSlideIndex = slideIndex;
+    const slide = lessonData.slides[slideIndex];
+    const activePhase = slide.phaseId;
     
     // Update active dots
     const dots = document.querySelectorAll(".step-dot");
     dots.forEach((dot, idx) => {
         dot.className = "step-dot";
-        if (idx + 1 === phaseIndex) {
+        if (idx + 1 === activePhase) {
             dot.classList.add("active");
-        } else if (idx + 1 < phaseIndex) {
+        } else if (idx + 1 < activePhase) {
             dot.classList.add("completed");
         }
     });
     
-    // Hide all slide panes and show the selected one
-    for (let i = 1; i <= totalPhases; i++) {
-        const pane = document.getElementById(`pane-phase-${i}`);
+    // Hide all template panes
+    const templateIds = [
+        "template-pre-welcome",
+        "template-pre-big-question",
+        "template-pre-role-intro",
+        "template-stage-intro",
+        "template-activity-workspace",
+        "template-activity-debrief"
+    ];
+    templateIds.forEach(id => {
+        const pane = document.getElementById(id);
         if (pane) pane.classList.add("hidden");
-    }
-    const targetPane = document.getElementById(`pane-phase-${phaseIndex}`);
+    });
+    
+    // Show active template pane
+    const targetPane = document.getElementById(slide.domId);
     if (targetPane) targetPane.classList.remove("hidden");
     
-    currentPhase = phaseIndex;
+    // Update active phase globally
+    currentPhase = activePhase;
     
-    // Update HUD titles
-    const phaseInfo = lessonData.phases[phaseIndex - 1];
-    document.getElementById("projPhaseTitle").textContent = `PHÂN CẢNH ${phaseIndex}: ${phaseInfo.name.toUpperCase()}`;
-    document.getElementById("slideIndexText").textContent = `Hồ sơ ${phaseIndex} / ${totalPhases}`;
-    document.getElementById("cockpitPhaseTitle").textContent = `${phaseIndex}. ${phaseInfo.name}`;
+    // Specific template content rendering
+    if (slide.domId === "template-stage-intro") {
+        document.getElementById("stageIntroBadge").textContent = `GIAI ĐOẠN ${activePhase}`;
+        
+        // Find phase name from fallback static phase definitions
+        const phaseNameMap = {
+            3: "KHÁM NGHIỆM HIỆN TRƯỜNG",
+            4: "GIẢI MÃ TÍN HIỆU CƠ THỂ",
+            5: "LẬP HỒ SƠ LÝ THUYẾT SIN",
+            6: "BẢN ĐỒ RADAR CAN THIỆP",
+            7: "THIẾT LẬP NHỊP DỪNG THẦM LẶNG"
+        };
+        const phaseSubMap = {
+            3: "Thử thách 9% Đơn Độc bắt đầu",
+            4: "Tự nhận thức phản xạ sinh lý xã hội",
+            5: "Định danh mô hình công thức lực kéo",
+            6: "Vẽ đồ thị radar can thiệp trường hợp Minh",
+            7: "Không gian tĩnh lặng cam kết tự vệ"
+        };
+        document.getElementById("stageIntroTitle").textContent = phaseNameMap[activePhase] || "GIAI ĐOẠN MỚI";
+        document.getElementById("stageIntroSubtitle").textContent = phaseSubMap[activePhase] || "";
+    }
     
-    // Play transition sound
+    if (slide.domId === "template-activity-workspace") {
+        // Toggle setup/rules/transition overlays
+        const overlay = document.getElementById("workspaceInfoOverlay");
+        if (slide.screenState === "setup" || slide.screenState === "rules" || slide.screenState === "transition") {
+            overlay.classList.remove("hidden");
+            document.getElementById("infoOverlayBadge").textContent = slide.blockId.toUpperCase();
+            
+            let titleText = "";
+            let bullets = [];
+            if (slide.screenState === "setup") {
+                titleText = "GIỚI THIỆU HOẠT ĐỘNG CHUYÊN ÁN";
+                bullets = slide.cockpit.say;
+            } else if (slide.screenState === "rules") {
+                titleText = "QUY TẮC PHÒNG VỆ THÁM TỬ";
+                bullets = slide.cockpit.do;
+            } else {
+                titleText = "CHUYỂN GIAO TIẾN TRÌNH";
+                bullets = slide.cockpit.say;
+            }
+            document.getElementById("infoOverlayTitle").textContent = titleText;
+            
+            const bulletsBox = document.getElementById("infoOverlayBullets");
+            bulletsBox.innerHTML = "";
+            bullets.forEach(b => {
+                const div = document.createElement("div");
+                div.className = "info-bullet-item";
+                div.textContent = b;
+                bulletsBox.appendChild(div);
+            });
+        } else {
+            overlay.classList.add("hidden");
+        }
+        
+        // Show/hide sub-workspace based on slideType
+        const subIds = [
+            "sub-workspace-poll",
+            "sub-workspace-scanner",
+            "sub-workspace-matchmaker",
+            "sub-workspace-radar",
+            "sub-workspace-reflection"
+        ];
+        subIds.forEach(id => {
+            const sub = document.getElementById(id);
+            if (sub) sub.classList.add("hidden");
+        });
+        
+        const activeSub = document.getElementById(`sub-workspace-${slide.slideType}`);
+        if (activeSub) activeSub.classList.remove("hidden");
+        
+        // Handle workspace reveals
+        if (slide.slideType === "poll") {
+            const revealBox = document.getElementById("crowdReveal");
+            if (slide.screenState === "reveal") {
+                revealBox.classList.remove("hidden");
+            } else {
+                revealBox.classList.add("hidden");
+            }
+        }
+        if (slide.slideType === "matchmaker") {
+            const revealFrame = document.getElementById("frameworkReveal");
+            if (slide.screenState === "reveal") {
+                revealFrame.classList.remove("hidden");
+            } else {
+                revealFrame.classList.add("hidden");
+            }
+        }
+    }
+    
+    if (slide.domId === "template-activity-debrief") {
+        const subDebriefs = ["sub-debrief-closure", "sub-debrief-folding"];
+        subDebriefs.forEach(id => {
+            const sub = document.getElementById(id);
+            if (sub) sub.classList.add("hidden");
+        });
+        
+        if (slide.slideType === "closure") {
+            document.getElementById("sub-debrief-closure").classList.remove("hidden");
+            if (slide.screenState === "takeaways") {
+                document.getElementById("debriefBadge").innerHTML = `<i data-lucide="shield-check"></i> KHÓA ĐÀO TẠO HOÀN TẤT`;
+                document.getElementById("debriefTitle").innerHTML = `CẨM NANG PHÒNG THỦ: S &times; I &times; N`;
+                document.getElementById("debriefDesc").textContent = "Ghi nhớ công thức lực kéo đám đông: Sức nặng mối quan hệ (S) nhân với Độ gần (I) nhân với Số lượng bạn kéo (N). Hãy sử dụng Nhịp dừng 3 giây tự vệ.";
+            } else if (slide.screenState === "revisit") {
+                document.getElementById("debriefBadge").innerHTML = `<i data-lucide="help-circle"></i> ĐẬP TAN KẺ GIẶT DÂY`;
+                document.getElementById("debriefTitle").innerHTML = `"Sự tự chủ thực sự bắt đầu bằng một nhịp dừng thầm lặng."`;
+                document.getElementById("debriefDesc").textContent = "Quay trở lại câu hỏi ban đầu: Khi em dừng lại 3 giây và tự chủ, không ai có thể điều khiển hay giật dây lựa chọn của em. Hãy luôn là thám tử tư duy chính trực.";
+            }
+        } else if (slide.slideType === "folding") {
+            document.getElementById("sub-debrief-folding").classList.remove("hidden");
+        }
+    }
+    
+    // Update Projector header 2-row path
+    document.getElementById("projHeaderSection").textContent = slide.templateSection.toUpperCase();
+    document.getElementById("projHeaderPath").textContent = `Giai đoạn ${activePhase} → ${slide.activityKey} → ${slide.blockId}`;
+    
+    // Update footer page text
+    document.getElementById("slideIndexText").textContent = `Slide ${slideIndex + 1} / ${lessonData.slides.length}`;
+    
+    // Update Cockpit headers
+    document.getElementById("cockpitPhaseTitle").textContent = `Giai đoạn ${activePhase} → ${slide.blockId}`;
+    
+    // Play transition sweep sound
     playSynthSound('sonar');
     
-    // Initialize specific phase views
-    initPhaseSpecificControls(phaseIndex);
+    // Initialize specific slides initializations
+    if (slide.slideType === "poll" && slide.screenState === "setup") {
+        init9PercentGame();
+    }
+    if (slide.slideType === "matchmaker" && slide.screenState === "setup") {
+        initPhase5Matchmaker();
+    }
+    if (slide.slideType === "radar" && slide.screenState === "setup") {
+        initPhase6Radar();
+    }
+    if (slide.slideType === "reflection" && slide.screenState === "interaction") {
+        initPhase7Silence();
+    }
     
-    // Load Teacher guidance info
-    loadTeacherGuidance(phaseIndex);
+    // Load Teacher Guidance
+    loadTeacherGuidance(slide);
 }
 
-// Load phase content, rules, checklist info on Cockpit
-function loadTeacherGuidance(phaseIndex) {
-    const phaseInfo = lessonData.phases[phaseIndex - 1];
+// Load dynamic guidance and update cockpit
+function loadTeacherGuidance(slide) {
+    const activePhase = slide.phaseId;
+    const cockpit = slide.cockpit;
     
-    // Populate SAY/DO/OBSERVE/IF STUCK schema boxes
-    const facilitation = phaseInfo.facilitation;
-    document.getElementById("schemaSay").innerHTML = `"${facilitation.say}"`;
-    document.getElementById("schemaDo").textContent = facilitation.do;
-    document.getElementById("schemaObserve").textContent = facilitation.observe;
-    document.getElementById("schemaStuck").textContent = facilitation.if_stuck;
+    // Render list arrays as bullet point items helper
+    renderListHelper("schemaSay", cockpit.say, true);
+    renderListHelper("schemaDo", cockpit.do, false);
+    renderListHelper("schemaObserve", cockpit.observe, false);
+    renderListHelper("schemaStuck", cockpit.if_stuck, false);
     
-    // Update active highlight region on the mini tri-fold map
+    // Update mini tri-fold worksheet map highlight glows
     document.querySelectorAll(".ws-region, .ws-region-dashed").forEach(el => {
         el.classList.remove("active-highlight");
     });
     
-    const targetRegion = phaseInfo.target_worksheet_region;
-    const highlightTarget = document.getElementById(`ws-region-${targetRegion}`);
+    const highlightTarget = document.getElementById(`ws-region-${slide.worksheetTarget}`);
     if (highlightTarget) {
         highlightTarget.classList.add("active-highlight");
     }
     
     // Load checkpoints
-    const checkpoint = lessonData.checkpoints.find(c => c.phase === phaseIndex) || {
+    const checkpoint = lessonData.checkpoints.find(c => c.phase === activePhase) || {
         must_happen: "Học sinh tập trung quan sát màn hình điều tra và hợp tác.",
         failure_risk: "Học sinh lơ đãng, làm việc riêng.",
         recovery: "GV đặt câu hỏi chỉ định trực tiếp để định hướng lại."
@@ -240,7 +394,7 @@ function loadTeacherGuidance(phaseIndex) {
     document.getElementById("checkpointRecovery").textContent = checkpoint.recovery;
     
     // Load Risks
-    const risk = lessonData.risks[phaseIndex === 6 ? 0 : (phaseIndex === 7 ? 1 : 0)] || {
+    const risk = lessonData.risks[activePhase === 6 ? 0 : (activePhase === 7 ? 1 : 0)] || {
         title: "Lớp học mất tập trung",
         trigger: "Học sinh đùa giỡn hoặc thảo luận quá to ngoài tiến độ.",
         action: "GV sử dụng nhịp dừng dứt khoát hoặc chuông gõ để ổn định trật tự lớp."
@@ -249,8 +403,36 @@ function loadTeacherGuidance(phaseIndex) {
     document.getElementById("riskTrigger").textContent = risk.trigger;
     document.getElementById("riskAction").textContent = risk.action;
     
-    // Load Quick responses category for current phase
-    loadQuickResponses(phaseIndex);
+    // Load quick rebuttals
+    loadQuickResponses(activePhase);
+    lucide.createIcons();
+}
+
+function renderListHelper(containerId, itemsArray, isQuote = false) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = "";
+    if (!itemsArray || itemsArray.length === 0) {
+        container.textContent = "...";
+        return;
+    }
+    
+    if (isQuote) {
+        // Render as styled speech paragraph
+        container.innerHTML = itemsArray.map(item => `&ldquo;${item}&rdquo;`).join("<br><br>");
+    } else {
+        // Render as bullet list
+        const ul = document.createElement("ul");
+        ul.style.listStyleType = "square";
+        ul.style.paddingLeft = "15px";
+        ul.style.margin = "0";
+        itemsArray.forEach(item => {
+            const li = document.createElement("li");
+            li.style.marginBottom = "5px";
+            li.textContent = item;
+            ul.appendChild(li);
+        });
+        container.appendChild(ul);
+    }
 }
 
 // Load dynamic rebuttals based on phase questions
@@ -751,15 +933,16 @@ let activeHandle = null;
 function initPhase6Radar() {
     radarData = { S: 5, I: 4, N: 2 };
     updateRadarChart();
-    
-    // Add event listeners on handles
+}
+
+function setupRadarEventListeners() {
     const handles = ['S', 'I', 'N'];
     handles.forEach(h => {
         const handle = document.getElementById(`handle-${h}`);
-        
-        // Touch events
-        handle.addEventListener("mousedown", (e) => startRadarDrag(e, h));
-        handle.addEventListener("touchstart", (e) => startRadarDrag(e, h), { passive: false });
+        if (handle) {
+            handle.addEventListener("mousedown", (e) => startRadarDrag(e, h));
+            handle.addEventListener("touchstart", (e) => startRadarDrag(e, h), { passive: false });
+        }
     });
     
     window.addEventListener("mousemove", handleRadarDrag);
@@ -1074,13 +1257,13 @@ function setupGlobalEventListeners() {
         toggleLayoutMode('projector');
     });
     
-    // Phase steppers controls on Teacher Cockpit
+    // Slide steppers controls on Teacher Cockpit
     document.getElementById("btnPrevPhase").addEventListener("click", () => {
-        if (currentPhase > 1) goToPhase(currentPhase - 1);
+        if (currentSlideIndex > 0) goToSlide(currentSlideIndex - 1);
     });
     
     document.getElementById("btnNextPhase").addEventListener("click", () => {
-        if (currentPhase < totalPhases) goToPhase(currentPhase + 1);
+        if (currentSlideIndex < lessonData.slides.length - 1) goToSlide(currentSlideIndex + 1);
     });
 }
 

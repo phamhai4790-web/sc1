@@ -53,15 +53,33 @@
                         <!-- Projector Header HUD Telemetry -->
                         <div class="projector-hud-header">
                             <span class="hud-telemetry"><i data-lucide="activity"></i> COGNITIVE TELEMETRY: ACTIVE</span>
-                            <span class="hud-phase-title" id="projPhaseTitle">Phase 1: Mở khóa chuyên án</span>
+                            <div class="projector-hud-header-rows">
+                                <div class="hud-header-row-1" id="projHeaderSection">PRE-LESSON</div>
+                                <div class="hud-header-row-2" id="projHeaderPath">Phase 1 → Activity → Block</div>
+                            </div>
                             <span class="hud-telemetry"><i data-lucide="eye"></i> DETECTION MODE</span>
                         </div>
 
                         <!-- MAIN INTERACTIVE SLIDE CONTENT -->
                         <div class="slide-content-area" id="slideContent">
                             
-                            <!-- PHASE 1: Unlock Mission (Asch Visual Challenge) -->
-                            <div class="slide-pane hidden" id="pane-phase-1">
+                            <!-- TEMPLATE: Pre-Lesson Welcome Screen -->
+                            <div class="slide-pane hidden" id="template-pre-welcome">
+                                <div class="welcome-hero-container">
+                                    <div class="welcome-logo-glow">
+                                        <i data-lucide="shield-alert" class="welcome-shield-icon"></i>
+                                    </div>
+                                    <h1 class="welcome-title">ĐỘI THÁM TỬ TƯ DUY NOVA</h1>
+                                    <p class="welcome-subtitle">KÍCH HOẠT CHUYÊN ÁN: KẺ GIẬT DÂY VÔ HÌNH (8.004)</p>
+                                    <div class="welcome-hud-status">
+                                        <span class="status-indicator"><i data-lucide="shield"></i> HỆ THỐNG AN NINH: SẴN SÀNG</span>
+                                        <span class="status-indicator"><i data-lucide="wifi"></i> KẾT NỐI BẰNG CHỨNG: ONLINE</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- TEMPLATE: Pre-Lesson Big Question (Asch Visual Challenge) -->
+                            <div class="slide-pane hidden" id="template-pre-big-question">
                                 <div class="visual-challenge-container">
                                     <div class="lines-layout">
                                         <div class="line-card" id="refLineCard">
@@ -101,8 +119,8 @@
                                 </div>
                             </div>
 
-                            <!-- PHASE 2: Receive Mission (Puppet Concept) -->
-                            <div class="slide-pane hidden" id="pane-phase-2">
+                            <!-- TEMPLATE: Pre-Lesson Role Introduction (Puppet Concept) -->
+                            <div class="slide-pane hidden" id="template-pre-role-intro">
                                 <div class="puppet-stage-container">
                                     <div class="puppet-diagram">
                                         <!-- Interactive SVG Puppet strings connected to character Minh -->
@@ -152,293 +170,312 @@
                                 </div>
                             </div>
 
-                            <!-- PHASE 3: Experience (9% Loneness Game) -->
-                            <div class="slide-pane hidden" id="pane-phase-3">
-                                <div class="game-stage-container">
-                                    <div class="game-hud-sidebar">
-                                        <div class="game-timer-box">
-                                            <svg class="circular-timer-svg" viewBox="0 0 100 100">
-                                                <circle cx="50" cy="50" r="45" class="timer-track" />
-                                                <circle cx="50" cy="50" r="45" class="timer-bar" id="gameTimerBar" />
-                                            </svg>
-                                            <span class="timer-countdown-text" id="gameCountdownText">5s</span>
-                                        </div>
-                                        <div class="game-progress-dots" id="gameProgress">
-                                            <span class="dot active"></span>
-                                            <span class="dot"></span>
-                                            <span class="dot"></span>
-                                        </div>
-                                        <div class="game-status-log">
-                                            <span class="log-heading"><i data-lucide="terminal"></i> HỆ THỐNG AN NINH</span>
-                                            <p id="gameSysLog">IM LẶNG TUYỆT ĐỐI. Khóa thiết bị thảo luận. Ra quyết định độc lập trên phiếu (C1-B).</p>
-                                        </div>
-                                    </div>
-                                    <div class="game-question-body">
-                                        <div class="game-scenario-header">
-                                            <span class="badge-scenario" id="gameScenarioId">TÌNH HUỐNG SCN-2</span>
-                                            <h2 id="gameScenarioText">Tình huống đang tải...</h2>
-                                        </div>
-                                        <div class="game-choices-layout" id="gameChoices">
-                                            <!-- Dynamic options buttons -->
-                                        </div>
-                                        
-                                        <!-- Pressure Score reveal overlay -->
-                                        <div class="crowd-reveal-overlay hidden" id="crowdReveal">
-                                            <div class="reveal-inner">
-                                                <span class="danger-title"><i data-lucide="users"></i> TÍN HIỆU ÁP LỰC ĐÁM ĐÔNG CỰC ĐẠI:</span>
-                                                <div class="reveal-percentage-bar">
-                                                    <div class="reveal-fill" id="revealFill" style="width: 0%"></div>
-                                                    <span class="reveal-percentage-text" id="revealPctText">85%</span>
-                                                </div>
-                                                <p class="reveal-desc" id="revealDescText">Mọi người chọn hùa theo nói tục để thể hiện.</p>
-                                                <button class="hud-action-btn" id="btnNextScenario">Tiến hành tình huống tiếp theo <i data-lucide="chevron-right"></i></button>
-                                            </div>
-                                        </div>
-                                    </div>
+                            <!-- TEMPLATE: Stage Introduction -->
+                            <div class="slide-pane hidden" id="template-stage-intro">
+                                <div class="stage-intro-hero">
+                                    <div class="stage-glitch-badge" id="stageIntroBadge">GIAI ĐOẠN 3</div>
+                                    <h1 class="stage-intro-title" id="stageIntroTitle">KHÁM NGHIỆM HIỆN TRƯỜNG</h1>
+                                    <p class="stage-intro-subtitle" id="stageIntroSubtitle">Thử thách 9% Đơn Độc bắt đầu</p>
+                                    <div class="stage-radar-line"></div>
                                 </div>
                             </div>
 
-                            <!-- PHASE 4: Reflection (Body Scanner) -->
-                            <div class="slide-pane hidden" id="pane-phase-4">
-                                <div class="scanner-stage-container">
-                                    <div class="scanner-visual">
-                                        <div class="human-outline-wrapper">
-                                            <!-- SVG human body outline with glowing nodes -->
-                                            <svg class="body-svg" viewBox="0 0 200 400">
-                                                <!-- Simple body outline path -->
-                                                <path d="M100 40 C110 40 120 48 120 60 C120 72 110 80 100 80 C90 80 80 72 80 60 C80 48 90 40 100 40 Z 
-                                                         M100 80 L100 95 
-                                                         M60 120 C80 105 120 105 140 120 
-                                                         L150 180 C155 200 145 205 140 190 L130 140
-                                                         L130 240 L145 350 C147 365 137 365 135 350 L120 250 L100 250 L80 250 L65 350 C63 365 53 365 55 350 L70 240 L70 140
-                                                         L60 190 C55 205 45 200 50 180 Z" class="body-outline" />
-                                                <!-- Interactive Scanner Nodes -->
-                                                <circle cx="100" cy="60" r="8" class="scanner-node pulse" id="node-brain" />
-                                                <circle cx="100" cy="120" r="8" class="scanner-node pulse" id="node-heart" />
-                                                <circle cx="145" cy="190" r="8" class="scanner-node pulse" id="node-hand-r" />
-                                                <circle cx="55" cy="190" r="8" class="scanner-node pulse" id="node-hand-l" />
-                                            </svg>
-                                            <div class="body-radar-grid"></div>
+                            <!-- TEMPLATE: Activity Flow Workspace -->
+                            <div class="slide-pane hidden" id="template-activity-workspace">
+                                
+                                <!-- Universal text display panel for ACT-01 (Intro), ACT-02 (How To), and ACT-05 (Transition) -->
+                                <div class="activity-info-overlay hidden" id="workspaceInfoOverlay">
+                                    <div class="info-overlay-inner">
+                                        <span class="info-badge" id="infoOverlayBadge">ACT-01 Activity Introduction</span>
+                                        <h2 id="infoOverlayTitle">Giới thiệu hoạt động...</h2>
+                                        <div class="info-bullets-list" id="infoOverlayBullets">
+                                            <!-- Loaded dynamically from slide.cockpit/steps -->
                                         </div>
-                                        <div class="scanner-telemetry-text">SCANNER QUÉT TÍN HIỆU SINH LÝ HỌC</div>
-                                    </div>
-                                    <div class="scanner-info-panel">
-                                        <h3><i data-lucide="scan-face"></i> Bản đồ Giải mã Lo âu: Bằng chứng Cột 2 (C2-A)</h3>
-                                        <p class="panel-desc">Click chọn vùng phát sáng (Não, Tim, Bàn tay) để giải mã các phản xạ sinh lý của cơ thể khi đi ngược đám đông.</p>
-                                        
-                                        <div class="scanner-terminal" id="scannerTerminal">
-                                            <div class="terminal-row">
-                                                <span class="term-prompt">&gt; NOVA_SYSTEM:</span>
-                                                <span class="term-content text-blink">Đang chờ quét tín hiệu sinh lý...</span>
-                                            </div>
-                                        </div>
+                                        <div class="info-footer-hint"><i data-lucide="chevrons-right"></i> Xem Cockpit bên phải để nhận chỉ dẫn sư phạm của Giáo viên.</div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <!-- PHASE 5: Knowledge Building (S-I-N Matchmaker & 3s Shield) -->
-                            <div class="slide-pane hidden" id="pane-phase-5">
-                                <div class="knowledge-construction-container">
-                                    <div class="matchmaker-section" id="matchmakerSection">
-                                        <h3><i data-lucide="git-merge"></i> Phân tích Hiện trường: Nhận diện 3 Sợi Dây Lực Kéo</h3>
-                                        <p class="panel-desc">Ghép các bằng chứng quan sát thực tế vào đúng biến số kéo thầm lặng của mô hình SIN.</p>
-                                        
-                                        <div class="matching-workspace">
-                                            <div class="evidence-pool" id="evidencePool">
-                                                <div class="evidence-item" draggable="true" id="match-S" data-factor="S">
-                                                    <i data-lucide="users-2"></i>
-                                                    <span>Bạn thân kéo hùa nói tục (Độ gắn kết)</span>
-                                                </div>
-                                                <div class="evidence-item" draggable="true" id="match-I" data-factor="I">
-                                                    <i data-lucide="map-pin"></i>
-                                                    <span>Ngồi cạnh nhau/Group chat liên tục (Độ gần)</span>
-                                                </div>
-                                                <div class="evidence-item" draggable="true" id="match-N" data-factor="N">
-                                                    <i data-lucide="boxes"></i>
-                                                    <span>15 người rủ/89% bầu chọn (Số lượng)</span>
-                                                </div>
+                                <!-- SlideType: poll (Game Scenarios Phase 3) -->
+                                <div class="workspace-sub hidden" id="sub-workspace-poll">
+                                    <div class="game-stage-container">
+                                        <div class="game-hud-sidebar">
+                                            <div class="game-timer-box">
+                                                <svg class="circular-timer-svg" viewBox="0 0 100 100">
+                                                    <circle cx="50" cy="50" r="45" class="timer-track" />
+                                                    <circle cx="50" cy="50" r="45" class="timer-bar" id="gameTimerBar" />
+                                                </svg>
+                                                <span class="timer-countdown-text" id="gameCountdownText">5s</span>
+                                            </div>
+                                            <div class="game-progress-dots" id="gameProgress">
+                                                <span class="dot active"></span>
+                                                <span class="dot"></span>
+                                                <span class="dot"></span>
+                                            </div>
+                                            <div class="game-status-log">
+                                                <span class="log-heading"><i data-lucide="terminal"></i> HỆ THỐNG AN NINH</span>
+                                                <p id="gameSysLog">IM LẶNG TUYỆT ĐỐI. Khóa thiết bị thảo luận. Ra quyết định độc lập trên phiếu (C1-B).</p>
+                                            </div>
+                                        </div>
+                                        <div class="game-question-body">
+                                            <div class="game-scenario-header">
+                                                <span class="badge-scenario" id="gameScenarioId">TÌNH HUỐNG SCN-2</span>
+                                                <h2 id="gameScenarioText">Tình huống đang tải...</h2>
+                                            </div>
+                                            <div class="game-choices-layout" id="gameChoices">
+                                                <!-- Dynamic options buttons -->
                                             </div>
                                             
-                                            <div class="drop-targets">
-                                                <div class="target-box" data-factor="S" id="target-S">
-                                                    <div class="target-title">S (Strength) - Sức nặng mối quan hệ</div>
-                                                    <div class="target-dropzone" id="zone-S">Thả bằng chứng liên kết vào đây</div>
-                                                </div>
-                                                <div class="target-box" data-factor="I" id="target-I">
-                                                    <div class="target-title">I (Immediacy) - Độ gần không gian/thời gian</div>
-                                                    <div class="target-dropzone" id="zone-I">Thả bằng chứng liên kết vào đây</div>
-                                                </div>
-                                                <div class="target-box" data-factor="N" id="target-N">
-                                                    <div class="target-title">N (Number) - Số lượng người tham gia</div>
-                                                    <div class="target-dropzone" id="zone-N">Thả bằng chứng liên kết vào đây</div>
+                                            <!-- Pressure Score reveal overlay -->
+                                            <div class="crowd-reveal-overlay hidden" id="crowdReveal">
+                                                <div class="reveal-inner">
+                                                    <span class="danger-title"><i data-lucide="users"></i> TÍN HIỆU ÁP LỰC ĐÁM ĐÔNG CỰC ĐẠI:</span>
+                                                    <div class="reveal-percentage-bar">
+                                                        <div class="reveal-fill" id="revealFill" style="width: 0%"></div>
+                                                        <span class="reveal-percentage-text" id="revealPctText">85%</span>
+                                                    </div>
+                                                    <p class="reveal-desc" id="revealDescText">Mọi người chọn hùa theo nói tục để thể hiện.</p>
+                                                    <button class="hud-action-btn" id="btnNextScenario">Tiến hành tình huống tiếp theo <i data-lucide="chevron-right"></i></button>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    
-                                    <!-- Theoretical Framework & 3s Shield Reveal -->
-                                    <div class="framework-reveal-box hidden" id="frameworkReveal">
-                                        <div class="equation-box">
-                                            <span class="label">CÔNG THỨC LỰC KÉO ĐÁM ĐÔNG</span>
-                                            <div class="math-glow">LỰC KÉO = S &times; I &times; N</div>
-                                            <p>Khoanh tròn ghi cẩm nang tại vùng <strong>C2-B</strong> của phiếu học tập.</p>
+                                </div>
+
+                                <!-- SlideType: scanner (Body Scanner Phase 4) -->
+                                <div class="workspace-sub hidden" id="sub-workspace-scanner">
+                                    <div class="scanner-stage-container">
+                                        <div class="scanner-visual">
+                                            <div class="human-outline-wrapper">
+                                                <!-- SVG human body outline with glowing nodes -->
+                                                <svg class="body-svg" viewBox="0 0 200 400">
+                                                    <path d="M100 40 C110 40 120 48 120 60 C120 72 110 80 100 80 C90 80 80 72 80 60 C80 48 90 40 100 40 Z 
+                                                             M100 80 L100 95 
+                                                             M60 120 C80 105 120 105 140 120 
+                                                             L150 180 C155 200 145 205 140 190 L130 140
+                                                             L130 240 L145 350 C147 365 137 365 135 350 L120 250 L100 250 L80 250 L65 350 C63 365 53 365 55 350 L70 240 L70 140
+                                                             L60 190 C55 205 45 200 50 180 Z" class="body-outline" />
+                                                    <circle cx="100" cy="60" r="8" class="scanner-node pulse" id="node-brain" />
+                                                    <circle cx="100" cy="120" r="8" class="scanner-node pulse" id="node-heart" />
+                                                    <circle cx="145" cy="190" r="8" class="scanner-node pulse" id="node-hand-r" />
+                                                    <circle cx="55" cy="190" r="8" class="scanner-node pulse" id="node-hand-l" />
+                                                </svg>
+                                                <div class="body-radar-grid"></div>
+                                            </div>
+                                            <div class="scanner-telemetry-text">SCANNER QUÉT TÍN HIỆU SINH LÝ HỌC</div>
                                         </div>
-                                        <div class="shield-section">
-                                            <h4>VŨ KHÍ TỰ VỆ: QUY TRÌNH NHỊP DỪNG 3 GIÂY</h4>
-                                            <button class="shield-btn" id="btnTriggerShield">
-                                                <i data-lucide="shield"></i> KÍCH HOẠT THỬ NGHIỆM KHIÊN TỰ CHỦ
+                                        <div class="scanner-info-panel">
+                                            <h3><i data-lucide="scan-face"></i> Bản đồ Giải mã Lo âu: Bằng chứng Cột 2 (C2-A)</h3>
+                                            <p class="panel-desc">Click chọn vùng phát sáng (Não, Tim, Bàn tay) để giải mã các phản xạ sinh lý của cơ thể khi đi ngược đám đông.</p>
+                                            
+                                            <div class="scanner-terminal" id="scannerTerminal">
+                                                <div class="terminal-row">
+                                                    <span class="term-prompt">&gt; NOVA_SYSTEM:</span>
+                                                    <span class="term-content text-blink">Đang chờ quét tín hiệu sinh lý...</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- SlideType: matchmaker (SIN Matchmaker Phase 5) -->
+                                <div class="workspace-sub hidden" id="sub-workspace-matchmaker">
+                                    <div class="knowledge-construction-container">
+                                        <div class="matchmaker-section" id="matchmakerSection">
+                                            <h3><i data-lucide="git-merge"></i> Phân tích Hiện trường: Nhận diện 3 Sợi Dây Lực Kéo</h3>
+                                            <p class="panel-desc">Ghép các bằng chứng quan sát thực tế vào đúng biến số kéo thầm lặng của mô hình SIN.</p>
+                                            
+                                            <div class="matching-workspace">
+                                                <div class="evidence-pool" id="evidencePool">
+                                                    <div class="evidence-item" draggable="true" id="match-S" data-factor="S">
+                                                        <i data-lucide="users-2"></i>
+                                                        <span>Bạn thân kéo hùa nói tục (Độ gắn kết)</span>
+                                                    </div>
+                                                    <div class="evidence-item" draggable="true" id="match-I" data-factor="I">
+                                                        <i data-lucide="map-pin"></i>
+                                                        <span>Ngồi cạnh nhau/Group chat liên tục (Độ gần)</span>
+                                                    </div>
+                                                    <div class="evidence-item" draggable="true" id="match-N" data-factor="N">
+                                                        <i data-lucide="boxes"></i>
+                                                        <span>15 người rủ/89% bầu chọn (Số lượng)</span>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="drop-targets">
+                                                    <div class="target-box" data-factor="S" id="target-S">
+                                                        <div class="target-title">S (Strength) - Sức nặng mối quan hệ</div>
+                                                        <div class="target-dropzone" id="zone-S">Thả bằng chứng liên kết vào đây</div>
+                                                    </div>
+                                                    <div class="target-box" data-factor="I" id="target-I">
+                                                        <div class="target-title">I (Immediacy) - Độ gần không gian/thời gian</div>
+                                                        <div class="target-dropzone" id="zone-I">Thả bằng chứng liên kết vào đây</div>
+                                                    </div>
+                                                    <div class="target-box" data-factor="N" id="target-N">
+                                                        <div class="target-title">N (Number) - Số lượng người tham gia</div>
+                                                        <div class="target-dropzone" id="zone-N">Thả bằng chứng liên kết vào đây</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Theoretical Framework & 3s Shield Reveal -->
+                                        <div class="framework-reveal-box hidden" id="frameworkReveal">
+                                            <div class="equation-box">
+                                                <span class="label">CÔNG THỨC LỰC KÉO ĐÁM ĐÔNG</span>
+                                                <div class="math-glow">LỰC KÉO = S &times; I &times; N</div>
+                                                <p>Khoanh tròn ghi cẩm nang tại vùng <strong>C2-B</strong> của phiếu học tập.</p>
+                                            </div>
+                                            <div class="shield-section">
+                                                <h4>VŨ KHÍ TỰ VỆ: QUY TRÌNH NHỊP DỪNG 3 GIÂY</h4>
+                                                <button class="shield-btn" id="btnTriggerShield">
+                                                    <i data-lucide="shield"></i> KÍCH HOẠT THỬ NGHIỆM KHIÊN TỰ CHỦ
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- 3-Second Shield Simulation Screen Overlay -->
+                                        <div class="shield-overlay hidden" id="shieldOverlay">
+                                            <div class="shield-scanner-ring"></div>
+                                            <div class="shield-card">
+                                                <h2 id="shieldCountdown">3</h2>
+                                                <p id="shieldPrompt">DỪNG LẠI</p>
+                                                <span class="shield-subtitle">Hít thở sâu, ngắt kết nối xung lực kéo của SIN</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- SlideType: radar (Radar chart Phase 6) -->
+                                <div class="workspace-sub hidden" id="sub-workspace-radar">
+                                    <div class="radar-analysis-container">
+                                        <div class="radar-case-description">
+                                            <h3><i data-lucide="file-text"></i> Hồ sơ Chuyên án: Minh Bị Kéo</h3>
+                                            <p class="case-text">
+                                                Minh đang bị kéo bởi nhóm bạn thân <strong>S=5</strong>, ngồi sát cạnh hàng ngày <strong>I=4</strong>, và <strong>N=2</strong> bạn rủ.
+                                            </p>
+                                            <div class="radar-hud-stats">
+                                                <div class="stat-indicator">
+                                                    <span class="label">Cực lực kéo nguy hại:</span>
+                                                    <span class="val highlight-orange" id="dangerLevelText">TRUNG BÌNH (9.0)</span>
+                                                </div>
+                                            </div>
+                                            <div class="group-decision-input">
+                                                <label for="groupConclusion">BẢN KẾT LUẬN ĐIỀU TRA NHÓM (C2-C):</label>
+                                                <textarea id="groupConclusion" rows="3" placeholder="Nhóm đề xuất can thiệp tại biến số nào? Minh cần làm gì?"></textarea>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="radar-chart-area">
+                                            <h4>BẢN ĐỒ RADAR LỰC KÉO (SIN)</h4>
+                                            <p class="desc">Kéo các nút tròn S, I, N trên trục (thang điểm 1-5) để phản ánh lực kéo thực tế tác động lên Minh.</p>
+                                            
+                                            <div class="radar-svg-wrapper">
+                                                <svg class="radar-svg" id="radarSvg" viewBox="0 0 300 300">
+                                                    <circle cx="150" cy="150" r="100" class="radar-grid" />
+                                                    <circle cx="150" cy="150" r="80" class="radar-grid" />
+                                                    <circle cx="150" cy="150" r="60" class="radar-grid" />
+                                                    <circle cx="150" cy="150" r="40" class="radar-grid" />
+                                                    <circle cx="150" cy="150" r="20" class="radar-grid" />
+                                                    <line x1="150" y1="150" x2="150" y2="40" class="radar-axis" />
+                                                    <line x1="150" y1="150" x2="236.6" y2="200" class="radar-axis" />
+                                                    <line x1="150" y1="150" x2="63.4" y2="200" class="radar-axis" />
+                                                    <text x="150" y="30" class="radar-axis-label">S (Sức nặng)</text>
+                                                    <text x="245" y="210" class="radar-axis-label">I (Độ gần)</text>
+                                                    <text x="15" y="210" class="radar-axis-label">N (Số lượng)</text>
+                                                    <polygon points="" class="radar-poly" id="radarPolygon" />
+                                                    <circle cx="150" cy="50" r="7" class="radar-handle" id="handle-S" />
+                                                    <circle cx="219" cy="190" r="7" class="radar-handle" id="handle-I" />
+                                                    <circle cx="81" cy="190" r="7" class="radar-handle" id="handle-N" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- SlideType: reflection (Exit Card Phase 7) -->
+                                <div class="workspace-sub hidden" id="sub-workspace-reflection">
+                                    <div class="action-reflection-container">
+                                        <div class="reflection-exit-card-preview">
+                                            <div class="exit-card-header">
+                                                <i data-lucide="shield-check"></i>
+                                                <span>THẺ THÁM TỬ TỰ CHỦ CÁ NHÂN (C3-A)</span>
+                                            </div>
+                                            <div class="exit-card-body">
+                                                <div class="card-field">
+                                                    <span class="label">Họ tên thám tử:</span>
+                                                    <input type="text" id="exitStudentName" placeholder="Ghi nhận họ tên thám tử..." class="exit-input" />
+                                                </div>
+                                                <div class="card-field">
+                                                    <span class="label">Lực kéo đám đông lớn nhất đang tác động lên tôi gần đây:</span>
+                                                    <input type="text" id="exitPersonalForce" placeholder="Nhập lực kéo S/I/N..." class="exit-input" />
+                                                </div>
+                                                <div class="card-field">
+                                                    <span class="label">2 Câu hỏi tự vấn thiết lập khi dừng 3 giây tự vệ:</span>
+                                                    <textarea id="exitQuestions" rows="2" placeholder="Ví dụ: Lựa chọn này phục vụ mong muốn của mình hay sợ bị ghét? ..." class="exit-input"></textarea>
+                                                </div>
+                                                <div class="signature-section">
+                                                    <span class="label">Chữ ký cam kết tự chủ thầm lặng:</span>
+                                                    <div class="canvas-wrap">
+                                                        <canvas id="sigCanvas" width="300" height="75"></canvas>
+                                                        <button class="clear-sig-btn" id="btnClearSig"><i data-lucide="rotate-ccw"></i></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="silent-telemetry-box">
+                                            <div class="pulse-silent-ring"></div>
+                                            <div class="timer-display-silent" id="silentTimer">05:00</div>
+                                            <div class="silent-guideline-log">
+                                                <span><i data-lucide="volume-x"></i> KHÔNG GIAN PHẢN TƯ TĨNH LẶNG</span>
+                                                <p>Hãy dành 5 phút viết Thẻ tự chủ C3-A trên worksheet trong im lặng tuyệt đối. Mọi thiết bị phát biểu bị vô hiệu hóa.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div> <!-- End template-activity-workspace -->
+
+                            <!-- TEMPLATE: Activity Debrief & End Lesson -->
+                            <div class="slide-pane hidden" id="template-activity-debrief">
+                                
+                                <!-- SlideType: closure (Takeaways & Revisit) -->
+                                <div class="debrief-sub hidden" id="sub-debrief-closure">
+                                    <div class="adaptation-closure-container" style="display: flex; justify-content: center; width: 100%;">
+                                        <div class="closure-message-column" style="width: 80%; text-align: center;">
+                                            <div class="closure-telemetry" id="debriefBadge"><i data-lucide="check-circle"></i> ĐÚC KẾT CHUYÊN ÁN</div>
+                                            <h2 class="closure-quote" id="debriefQuote">"Sự tự chủ thực sự bắt đầu bằng một nhịp dừng thầm lặng."</h2>
+                                            <p class="closure-desc" id="debriefDesc">Cẩm nang tự chủ SIN và nút dừng 3 giây chính là vũ khí bảo vệ các em trước mọi áp lực đám đông.</p>
+                                            <button class="power-off-btn" id="btnPowerOff">
+                                                <i data-lucide="power"></i> ĐÓNG MÀN HÌNH HUD PROJECTOR
                                             </button>
                                         </div>
                                     </div>
-
-                                    <!-- 3-Second Shield Simulation Screen Overlay -->
-                                    <div class="shield-overlay hidden" id="shieldOverlay">
-                                        <div class="shield-scanner-ring"></div>
-                                        <div class="shield-card">
-                                            <h2 id="shieldCountdown">3</h2>
-                                            <p id="shieldPrompt">DỪNG LẠI</p>
-                                            <span class="shield-subtitle">Hít thở sâu, ngắt kết nối xung lực kéo của SIN</span>
-                                        </div>
-                                    </div>
                                 </div>
-                            </div>
 
-                            <!-- PHASE 6: Decision (Minh Case Study & Radar Chart) -->
-                            <div class="slide-pane hidden" id="pane-phase-6">
-                                <div class="radar-analysis-container">
-                                    <div class="radar-case-description">
-                                        <h3><i data-lucide="file-text"></i> Hồ sơ Chuyên án: Minh Bị Kéo</h3>
-                                        <p class="case-text">
-                                            Minh đang bị kéo bởi nhóm bạn thân <strong>S=5 (bạn thân chơi từ nhỏ)</strong>, 
-                                            ngồi sát cạnh nhau hàng ngày <strong>I=4 (độ gần vật lý cao)</strong>, 
-                                            và có <strong>N=2 (chỉ có hai bạn lôi kéo)</strong>.
-                                        </p>
-                                        <div class="radar-hud-stats">
-                                            <div class="stat-indicator">
-                                                <span class="label">Cực lực kéo nguy hại:</span>
-                                                <span class="val highlight-orange" id="dangerLevelText">TRUNG BÌNH (9.0)</span>
-                                            </div>
-                                        </div>
-                                        <div class="group-decision-input">
-                                            <label for="groupConclusion">BẢN KẾT LUẬN ĐIỀU TRA NHÓM (C2-C):</label>
-                                            <textarea id="groupConclusion" rows="3" placeholder="Nhóm thám tử đề xuất can thiệp tại biến số nào? Minh cần làm gì?"></textarea>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="radar-chart-area">
-                                        <h4>BẢN ĐỒ RADAR LỰC KÉO (SIN)</h4>
-                                        <p class="desc">Kéo các nút tròn S, I, N trên trục (thang điểm 1-5) để phản ánh lực kéo thực tế tác động lên Minh.</p>
-                                        
-                                        <div class="radar-svg-wrapper">
-                                            <svg class="radar-svg" id="radarSvg" viewBox="0 0 300 300">
-                                                <!-- Radar Grid Circles -->
-                                                <circle cx="150" cy="150" r="100" class="radar-grid" />
-                                                <circle cx="150" cy="150" r="80" class="radar-grid" />
-                                                <circle cx="150" cy="150" r="60" class="radar-grid" />
-                                                <circle cx="150" cy="150" r="40" class="radar-grid" />
-                                                <circle cx="150" cy="150" r="20" class="radar-grid" />
-                                                
-                                                <!-- Axes -->
-                                                <!-- S: Upward (0 deg) -->
-                                                <line x1="150" y1="150" x2="150" y2="40" class="radar-axis" />
-                                                <!-- I: Bottom-Right (120 deg) -->
-                                                <line x1="150" y1="150" x2="236.6" y2="200" class="radar-axis" />
-                                                <!-- N: Bottom-Left (240 deg) -->
-                                                <line x1="150" y1="150" x2="63.4" y2="200" class="radar-axis" />
-                                                
-                                                <!-- Axis Labels -->
-                                                <text x="150" y="30" class="radar-axis-label">S (Sức nặng)</text>
-                                                <text x="245" y="210" class="radar-axis-label">I (Độ gần)</text>
-                                                <text x="15" y="210" class="radar-axis-label">N (Số lượng)</text>
-
-                                                <!-- Draggable shape polygon shadow -->
-                                                <polygon points="" class="radar-poly" id="radarPolygon" />
-
-                                                <!-- Draggable node handles -->
-                                                <circle cx="150" cy="50" r="7" class="radar-handle" id="handle-S" />
-                                                <circle cx="219" cy="190" r="7" class="radar-handle" id="handle-I" />
-                                                <circle cx="81" cy="190" r="7" class="radar-handle" id="handle-N" />
-                                            </svg>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- PHASE 7: Action (Silent Reflection Exit Card C3-A) -->
-                            <div class="slide-pane hidden" id="pane-phase-7">
-                                <div class="action-reflection-container">
-                                    <div class="reflection-exit-card-preview">
-                                        <div class="exit-card-header">
-                                            <i data-lucide="shield-check"></i>
-                                            <span>THẺ THÁM TỬ TỰ CHỦ CÁ NHÂN (C3-A)</span>
-                                        </div>
-                                        <div class="exit-card-body">
-                                            <div class="card-field">
-                                                <span class="label">Họ tên thám tử:</span>
-                                                <input type="text" id="exitStudentName" placeholder="Ghi nhận họ tên thám tử..." class="exit-input" />
-                                            </div>
-                                            <div class="card-field">
-                                                <span class="label">Lực kéo đám đông lớn nhất đang tác động lên tôi gần đây:</span>
-                                                <input type="text" id="exitPersonalForce" placeholder="Nhập lực kéo S/I/N..." class="exit-input" />
-                                            </div>
-                                            <div class="card-field">
-                                                <span class="label">2 Câu hỏi tự vấn thiết lập khi dừng 3 giây tự vệ:</span>
-                                                <textarea id="exitQuestions" rows="2" placeholder="Ví dụ: Lựa chọn này phục vụ mong muốn của mình hay sợ bị ghét? ..." class="exit-input"></textarea>
-                                            </div>
+                                <!-- SlideType: folding (Exit Card fold guide) -->
+                                <div class="debrief-sub hidden" id="sub-debrief-folding">
+                                    <div class="adaptation-closure-container">
+                                        <div class="folding-guide-column">
+                                            <h3><i data-lucide="scissors"></i> Hướng Dẫn Vật Lý: Gấp & Lưu Trữ Hồ Sơ</h3>
+                                            <p class="panel-desc">Gấp đôi Thẻ tự chủ C3-A dọc theo nếp gấp nét đứt trên phiếu học tập A4, kẹp bảo mật gọn gàng vào vở ghi.</p>
                                             
-                                            <!-- Symbolic Signature canvas -->
-                                            <div class="signature-section">
-                                                <span class="label">Chữ ký cam kết tự chủ thầm lặng:</span>
-                                                <div class="canvas-wrap">
-                                                    <canvas id="sigCanvas" width="300" height="75"></canvas>
-                                                    <button class="clear-sig-btn" id="btnClearSig"><i data-lucide="rotate-ccw"></i></button>
-                                                </div>
+                                            <div class="folding-animation-box">
+                                                <svg class="folding-svg" viewBox="0 0 200 150">
+                                                    <rect x="20" y="20" width="160" height="100" rx="3" class="svg-sheet" id="foldSheet" />
+                                                    <line x1="120" y1="20" x2="120" y2="120" class="svg-sheet-crease" id="foldCrease" />
+                                                    <path d="M120 20 L180 20 L180 120 L120 120 Z" class="svg-sheet-fold" id="foldPage" />
+                                                </svg>
                                             </div>
                                         </div>
-                                    </div>
-                                    
-                                    <div class="silent-telemetry-box">
-                                        <div class="pulse-silent-ring"></div>
-                                        <div class="timer-display-silent" id="silentTimer">05:00</div>
-                                        <div class="silent-guideline-log">
-                                            <span><i data-lucide="volume-x"></i> KHÔNG GIAN PHẢN TƯ TĨNH LẶNG</span>
-                                            <p>Hãy dành 5 phút viết Thẻ tự chủ C3-A trên worksheet trong im lặng tuyệt đối. Mọi thiết bị phát biểu bị vô hiệu hóa.</p>
+                                        <div class="closure-message-column">
+                                            <div class="closure-telemetry"><i data-lucide="shield"></i> NỘI TÂM HÓA CAM KẾT</div>
+                                            <h2 class="closure-quote">GẤP CẤT HỒ SƠ</h2>
+                                            <p class="closure-desc">Tấm thẻ tự chủ sau khi gấp lại sẽ là lời cam kết thầm lặng đồng hành cùng em trong các tình huống thực tế cuộc sống.</p>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <!-- PHASE 8: Adaptation (Exit Card Folding Instruction & Closure) -->
-                            <div class="slide-pane hidden" id="pane-phase-8">
-                                <div class="adaptation-closure-container">
-                                    <div class="folding-guide-column">
-                                        <h3><i data-lucide="scissors"></i> Hướng Dẫn Vật Lý: Gấp & Lưu Trữ Hồ Sơ</h3>
-                                        <p class="panel-desc">Gấp đôi Thẻ tự chủ C3-A dọc theo nếp gấp nét đứt trên phiếu học tập A4, kẹp bảo mật gọn gàng vào vở ghi.</p>
-                                        
-                                        <div class="folding-animation-box">
-                                            <!-- SVG paper folding sequence -->
-                                            <svg class="folding-svg" viewBox="0 0 200 150">
-                                                <!-- Flat page -->
-                                                <rect x="20" y="20" width="160" height="100" rx="3" class="svg-sheet" id="foldSheet" />
-                                                <!-- Fold crease line -->
-                                                <line x1="120" y1="20" x2="120" y2="120" class="svg-sheet-crease" id="foldCrease" />
-                                                <!-- Dynamic folding side -->
-                                                <path d="M120 20 L180 20 L180 120 L120 120 Z" class="svg-sheet-fold" id="foldPage" />
-                                            </svg>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="closure-message-column">
-                                        <div class="closure-telemetry"><i data-lucide="check-circle"></i> CHUYÊN ÁN KHÉP LẠI THÀNH CÔNG</div>
-                                        <h2 class="closure-quote">"Sự tự chủ thực sự bắt đầu bằng một nhịp dừng thầm lặng."</h2>
-                                        <p class="closure-desc">Cảm ơn các thám tử tư duy Nova đã hoàn tất chuyên án. Hãy mang theo cẩm nang tự chủ làm vũ khí phòng thủ trong cuộc sống hàng ngày.</p>
-                                        
-                                        <button class="power-off-btn" id="btnPowerOff">
-                                            <i data-lucide="power"></i> ĐÓNG MÀN HÌNH HUD PROJECTOR
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
+                            </div> <!-- End template-activity-debrief -->
 
                         </div> <!-- End slide-content-area -->
 
