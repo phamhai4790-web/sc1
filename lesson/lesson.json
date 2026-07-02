@@ -1,0 +1,299 @@
+{
+  "lesson_info": {
+    "title": "Chuyên án: Kẻ giật dây vô hình",
+    "code": "8.004",
+    "grade": "Lớp 8",
+    "duration": "40 phút",
+    "role_format": "Đội Thám tử Tư duy Nova",
+    "subject": "Kỹ năng sống",
+    "objectives": {
+      "knowledge": "Nhận diện được 3 lực kéo áp lực đám đông: Sức nặng mối quan hệ (S), Độ gần không gian/thời gian (I) và Số lượng người tham gia (N) theo mô hình S x I x N.",
+      "skill": "Phân tích được mức độ tác động của lực kéo đám đông trong trường hợp cụ thể và thiết lập câu hỏi tự vấn cho bản thân khi ra quyết định độc lập.",
+      "attitude": "Ý thức được xu hướng hành xử theo đám đông của bản thân và chủ động hình thành nhịp dừng 3 giây tự chủ."
+    }
+  },
+  "phases": [
+    {
+      "index": 1,
+      "name": "Mở khóa chuyên án",
+      "subtitle": "Kích hoạt cảm xúc tò mò & ngập ngừng",
+      "duration": "3 phút",
+      "energy": "Cao",
+      "constraints": {
+        "disallowed": ["Giải thích lý thuyết sớm", "Đặt tên công khai áp lực bạn bè"],
+        "must_preserve": ["Tính mơ hồ", "Sự ngập ngừng tự nhiên"]
+      }
+    },
+    {
+      "index": 2,
+      "name": "Nhận hồ sơ chuyên án",
+      "subtitle": "Định vị vai trò & bối cảnh con rối",
+      "duration": "2 phút",
+      "energy": "Trung bình",
+      "constraints": {
+        "disallowed": ["Trò chơi tương tác số"],
+        "must_preserve": ["Sự đắm chìm bối cảnh thám tử"]
+      }
+    },
+    {
+      "index": 3,
+      "name": "Khám nghiệm hiện trường",
+      "subtitle": "Thử thách 9% Đơn Độc",
+      "duration": "6 phút",
+      "energy": "Cực đại",
+      "constraints": {
+        "disallowed": ["Chia sẻ công khai lựa chọn", "Tiết lộ áp lực bạn bè lên màn hình"],
+        "must_preserve": ["Sự lưỡng lự ngắn hạn", "Quyền riêng tư lựa chọn"]
+      }
+    },
+    {
+      "index": 4,
+      "name": "Giải mã tín hiệu cơ thể",
+      "subtitle": "Tự nhận thức phản xạ sinh lý",
+      "duration": "4 phút",
+      "energy": "Trung bình",
+      "constraints": {
+        "disallowed": ["Phản hồi phán xét học sinh"],
+        "must_preserve": ["Nhận thức phản ứng cơ thể", "Tính chân thật"]
+      }
+    },
+    {
+      "index": 5,
+      "name": "Lập hồ sơ lý thuyết SIN",
+      "subtitle": "Định danh mô hình lực kéo",
+      "duration": "5 phút",
+      "energy": "Trung bình",
+      "constraints": {
+        "disallowed": ["Giảng giải thụ động", "Tiết lộ khung lý thuyết trước phân tích"],
+        "must_preserve": ["Luồng logic quy nạp"]
+      }
+    },
+    {
+      "index": 6,
+      "name": "Bản đồ radar can thiệp",
+      "subtitle": "Phân tích chuyên án nhân vật Minh",
+      "duration": "6 phút",
+      "energy": "Trung bình",
+      "constraints": {
+        "disallowed": ["Giáo viên đưa đáp án trực tiếp"],
+        "must_preserve": ["Sự cộng tác đồng thuận", "Bản đồ hóa lực tác động"]
+      }
+    },
+    {
+      "index": 7,
+      "name": "Thiết lập nhịp dừng thầm lặng",
+      "subtitle": "Cam kết tự chủ cá nhân",
+      "duration": "6 phút",
+      "energy": "Rất thấp",
+      "constraints": {
+        "disallowed": ["Nói lớn", "Chia sẻ công khai", "Tiết lộ áp lực"],
+        "must_preserve": ["Sự im lặng tuyệt đối", "Sự riêng tư cam kết"]
+      }
+    },
+    {
+      "index": 8,
+      "name": "Nội tâm hóa cam kết",
+      "subtitle": "Gấp cất hồ sơ tự vệ cá nhân",
+      "duration": "3 phút",
+      "energy": "Thấp",
+      "constraints": {
+        "disallowed": ["Hô khẩu hiệu tập thể", "Tuyên thệ ồn ào", "Hoạt động náo nhiệt"],
+        "must_preserve": ["Cam kết tự quản lâu dài"]
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "SCN-1",
+      "text": "Quan sát hình ảnh đường thẳng X bên trái và 3 đường so sánh A, B, C bên phải. Xác định đường thẳng nào bên phải dài bằng đường thẳng X.",
+      "crowd_pressure": "89% đám đông chọn đáp án A (Sai lệch nhận thức)",
+      "correct_answer": "B",
+      "choices": {
+        "A": "Đường thẳng A (Ngắn hơn)",
+        "B": "Đường thẳng B (Bằng đường X - Đáp án đúng)",
+        "C": "Đường thẳng C (Dài hơn)"
+      }
+    },
+    {
+      "id": "SCN-2",
+      "text": "Cả nhóm bạn thân đang hùa nhau nói tục để thể hiện độ 'ngầu'. Mọi người nhìn em và thúc giục: 'Ê, sao im thế? Nói đi chứ!'",
+      "crowd_pressure": "85% học sinh chọn hùa theo nói tục để được thừa nhận.",
+      "choices": {
+        "1": "Chọn hùa theo nói tục để an toàn trong nhóm",
+        "2": "Chọn im lặng theo ranh giới ứng xử của bản thân"
+      }
+    },
+    {
+      "id": "SCN-3",
+      "text": "Cả nhóm bạn rủ mua một đôi giày hiệu đắt tiền đang là 'hot trend' để làm đồng phục nhóm. Nếu không mua, em sợ mình sẽ lạc lõng và bị xem là 'nhà quê'.",
+      "crowd_pressure": "88% học sinh đòi bố mẹ mua bằng được để tránh bị coi thường.",
+      "choices": {
+        "1": "Chọn xin bố mẹ mua giày hiệu bằng được",
+        "2": "Chọn từ chối mua và chấp nhận sự khác biệt"
+      }
+    },
+    {
+      "id": "SCN-4",
+      "text": "Nhóm bạn thân lập một group chat riêng để bàn tán và tẩy chay một bạn học cùng lớp mà nhóm ghét. Mọi người liên tục nhắn tin rủ em cùng tham gia bình luận tiêu cực.",
+      "crowd_pressure": "91% học sinh tham gia group chat tẩy chay để không bị tách biệt.",
+      "choices": {
+        "1": "Chọn nhắn tin bình luận tiêu cực theo đám đông",
+        "2": "Chọn rời group chat hoặc im lặng bảo vệ bạn"
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "CRD-1",
+      "title": "Sợi dây Group Chat (Tẩy chay học đường)",
+      "text": "Group chat Facebook gồm 15 bạn trong lớp liên tục tinh tinh tin nhắn rủ tẩy chay.",
+      "factors": {
+        "strength": false,
+        "immediacy": true,
+        "number": true
+      }
+    },
+    {
+      "id": "CRD-2",
+      "title": "Sợi dây Nói tục (Bạn thân cùng bàn)",
+      "text": "Bạn thân ngồi cùng bàn trực tiếp rủ rê nói tục ngay trong lớp học hàng ngày.",
+      "factors": {
+        "strength": true,
+        "immediacy": true,
+        "number": false
+      }
+    },
+    {
+      "id": "CRD-3",
+      "title": "Sợi dây Giày hiệu (Trào lưu đồng phục)",
+      "text": "Trào lưu mua giày hiệu đắt tiền làm đồng phục để được công nhận trong nhóm.",
+      "factors": {
+        "strength": true,
+        "immediacy": false,
+        "number": true
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "QUE-1",
+      "phase": 1,
+      "text": "Nãy có ai định chọn B nhưng lại rụt tay chọn A vì sợ khác các bạn không?",
+      "purpose": "Nhận diện cảm giác sợ hãi sự khác biệt trong khoảnh khắc biểu quyết."
+    },
+    {
+      "id": "QUE-2",
+      "phase": 4,
+      "text": "Lúc thấy vạch 91% mọi người chọn hùa theo, cơ thể em có biểu hiện lo lắng, tim đập nhanh hay ngón tay lưỡng lự trước khi khoanh không?",
+      "purpose": "Tự ý thức các tín hiệu sinh học tự nhiên báo động khi đi ngược lại đa số."
+    },
+    {
+      "id": "QUE-3",
+      "phase": 5,
+      "text": "Vì sao ở câu 3 (tẩy chay group chat), các em lại thấy khó chọn khác đám đông nhất so với câu 1?",
+      "purpose": "Dẫn dắt phân tích 3 yếu tố sức nặng, độ gần và số lượng."
+    },
+    {
+      "id": "QUE-4",
+      "phase": 6,
+      "text": "Minh đang bị kéo mạnh nhất bởi biến số nào trong công thức SIN? Nhóm em đề xuất can thiệp tại điểm nào?",
+      "purpose": "Thực hành phân tích đa chiều và đề xuất điểm can thiệp lực kéo."
+    },
+    {
+      "id": "QUE-5",
+      "phase": 8,
+      "text": "Sự tự chủ thực sự bắt đầu bằng một nhịp dừng thầm lặng.",
+      "purpose": "Khép lại bài học, tạo sự lắng đọng nội tâm riêng tư."
+    }
+  ],
+  "teacher_responses": [
+    {
+      "id": "RES-1",
+      "question_ref": "QUE-1",
+      "category": "Màu xanh (Rất phù hợp)",
+      "student_answer": "Em định giơ tay chọn B nhưng thấy cả lớp chọn A nên em ngập ngừng hạ tay xuống.",
+      "teacher_action": "Rất chính xác, đó chính là phản xạ tự nhiên của não bộ khi cảm giác mình sắp bị cô lập."
+    },
+    {
+      "id": "RES-2",
+      "question_ref": "QUE-1",
+      "category": "Màu vàng (Cần làm rõ)",
+      "student_answer": "Em thấy chọn theo các bạn cho vui.",
+      "teacher_action": "Vui là một cảm giác, nhưng sâu bên trong, có phải em cũng sợ bị bạn bè nghĩ mình khác biệt?"
+    },
+    {
+      "id": "RES-3",
+      "question_ref": "QUE-1",
+      "category": "Màu đỏ A (Gây nhiễu)",
+      "student_answer": "[HS đùa nghịch chọc bạn bên cạnh]",
+      "teacher_action": "Thám tử Nova tập trung vào hồ sơ biểu quyết cá nhân. Nghiêm túc."
+    },
+    {
+      "id": "RES-4",
+      "question_ref": "QUE-1",
+      "category": "Màu đỏ B (Chống đối)",
+      "student_answer": "Em chẳng sợ gì cả, em cứ chọn đại thôi.",
+      "teacher_action": "Mạnh mẽ đấy. Nhưng cơ thể của em có thực sự bình tĩnh không? Hãy cùng xem ở phần tiếp theo."
+    },
+    {
+      "id": "RES-5",
+      "question_ref": "QUE-4",
+      "category": "Màu xanh (Rất phù hợp)",
+      "student_answer": "Minh bị kéo mạnh nhất bởi S (bạn thân) và I (ngồi cùng bàn hàng ngày). Đề xuất can thiệp là Minh xin đổi chỗ ngồi khác hoặc nói chuyện thẳng thắn với bạn thân.",
+      "teacher_action": "Phân tích xuất sắc. Đổi chỗ ngồi làm giảm Immediacy (Độ gần), giảm lực kéo rất hiệu quả."
+    },
+    {
+      "id": "RES-6",
+      "question_ref": "QUE-4",
+      "category": "Màu vàng (Cần làm rõ)",
+      "student_answer": "Minh bị kéo vì bạn bảo thế. Đề xuất can thiệp là Minh không chơi với bạn nữa.",
+      "teacher_action": "Nghỉ chơi là một cách, nhưng hãy dùng công thức SIN để đo xem mối quan hệ này có thực sự dễ cắt đứt không."
+    },
+    {
+      "id": "RES-7",
+      "question_ref": "QUE-4",
+      "category": "Màu đỏ A (Gây nhiễu)",
+      "student_answer": "[HS vẽ hình vẽ bậy lên radar chart]",
+      "teacher_action": "Radar chart là công cụ đo đạc khoa học thám tử. Trả lại đồ thị sạch sẽ để chốt báo cáo nhóm."
+    },
+    {
+      "id": "RES-8",
+      "question_ref": "QUE-4",
+      "category": "Màu đỏ B (Chống đối)",
+      "student_answer": "Minh tự làm tự chịu, không can thiệp được đâu thầy.",
+      "teacher_action": "Dưới góc nhìn Nova, mọi lực kéo đều có điểm yếu. Hãy dùng radar tìm điểm yếu của SIN để giải cứu Minh."
+    }
+  ],
+  "checkpoints": [
+    {
+      "phase": 1,
+      "must_happen": "Học sinh khoanh đáp án tại C1-A trước khi biết khảo sát đa số 89%.",
+      "failure_risk": "Học sinh ngồi chờ đa số giơ tay mới khoanh để an toàn.",
+      "recovery": "GV yêu cầu HS đặt bút khoanh ngay lập tức: '10 giây thám tử độc lập khoanh đáp án, bắt đầu!'"
+    },
+    {
+      "phase": 3,
+      "must_happen": "Học sinh khoanh đáp án độc lập tại C1-B trong 5 giây im lặng cho mỗi tình huống.",
+      "failure_risk": "Học sinh nhìn bài nhau, trao đổi đáp án hoặc bị phân tâm quá 5s.",
+      "recovery": "GV gõ thước lớn báo hiệu hết giờ của từng lượt, nhắc nhở: 'Đây là bài kiểm tra bảo mật, không trao đổi!'"
+    },
+    {
+      "phase": 7,
+      "must_happen": "Cả lớp im lặng tuyệt đối làm bài tự vấn cá nhân trong 5 phút.",
+      "failure_risk": "Học sinh làm ồn, hỏi bạn, hoặc giáo viên đi lại giảng giải quá nhiều.",
+      "recovery": "GV đứng im tại chỗ ở cuối lớp, chỉ tay lên màn hình hoặc chỉ tay vào ví dụ SIN trên phiếu của HS để hướng dẫn phi ngôn ngữ."
+    }
+  ],
+  "risks": [
+    {
+      "title": "Tranh cãi nhóm gây quá giờ (Pha 6)",
+      "trigger": "Học sinh tranh luận lớn tiếng, đại diện nhóm lúng túng chưa viết được dòng nào khi timer trôi qua 3 phút.",
+      "action": "GV tiến đến nhóm và nhắc nhở: 'Áp dụng quy chế thám tử đại diện bàn (Representative Decision). Thám tử cầm bút được quyền chốt đáp án cuối cùng ghi vào C2-C.'"
+    },
+    {
+      "title": "Ồn ào khi chuyển sang im lặng (Pha 7)",
+      "trigger": "HS cười nói đùa giỡn, xê dịch bàn ghế, không chịu im lặng khi GV bấm slide hướng dẫn Pha 7.",
+      "action": "GV đứng im lặng ở giữa bục giảng, vỗ tay dứt khoát 3 tiếng (cả lớp vỗ theo để reset attention) hoặc đếm ngược lớn dần: '3... 2... 1... Thám tử bắt đầu chế độ phản tư im lặng!' sau đó hạ giọng trầm ấm."
+    }
+  ]
+}
