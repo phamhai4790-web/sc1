@@ -211,16 +211,24 @@ function goToPhase(phaseIndex) {
 // Load phase content, rules, checklist info on Cockpit
 function loadTeacherGuidance(phaseIndex) {
     const phaseInfo = lessonData.phases[phaseIndex - 1];
-    const stepsList = document.getElementById("facilitationSteps");
-    stepsList.innerHTML = "";
     
-    // Fetch steps from blueprint instructions mapped manually based on 2A
-    const stepsData = getStepsForPhase(phaseIndex);
-    stepsData.forEach(step => {
-        const li = document.createElement("li");
-        li.textContent = step;
-        stepsList.appendChild(li);
+    // Populate SAY/DO/OBSERVE/IF STUCK schema boxes
+    const facilitation = phaseInfo.facilitation;
+    document.getElementById("schemaSay").innerHTML = `"${facilitation.say}"`;
+    document.getElementById("schemaDo").textContent = facilitation.do;
+    document.getElementById("schemaObserve").textContent = facilitation.observe;
+    document.getElementById("schemaStuck").textContent = facilitation.if_stuck;
+    
+    // Update active highlight region on the mini tri-fold map
+    document.querySelectorAll(".ws-region, .ws-region-dashed").forEach(el => {
+        el.classList.remove("active-highlight");
     });
+    
+    const targetRegion = phaseInfo.target_worksheet_region;
+    const highlightTarget = document.getElementById(`ws-region-${targetRegion}`);
+    if (highlightTarget) {
+        highlightTarget.classList.add("active-highlight");
+    }
     
     // Load checkpoints
     const checkpoint = lessonData.checkpoints.find(c => c.phase === phaseIndex) || {
@@ -243,68 +251,6 @@ function loadTeacherGuidance(phaseIndex) {
     
     // Load Quick responses category for current phase
     loadQuickResponses(phaseIndex);
-}
-
-function getStepsForPhase(phaseIndex) {
-    switch (phaseIndex) {
-        case 1:
-            return [
-                "Yêu cầu học sinh mở phiếu học tập, định vị vùng tương tác C1-A.",
-                "Đọc to thử thách so sánh độ dài đường thẳng X với các đáp án A/B/C.",
-                "Yêu cầu học sinh biểu quyết khoanh đáp án cá nhân trước khi nghe thảo luận.",
-                "Bấm nút 'TẬP HỢP BIỂU QUYẾT' trên màn hình để gây lung lay nhận thức tự nhiên."
-            ];
-        case 2:
-            return [
-                "Xác lập vai trò Thám tử tư duy của Đội Nova cho toàn lớp.",
-                "Chỉ dẫn học sinh viết tên thám tử vào góc nhãn bìa Cột 1.",
-                "Trình bày sơ đồ con rối với 3 sợi dây lực kéo S, I, N kéo Minh.",
-                "Click vào các thẻ S, I, N trên màn hình để giải thích sơ lược biến số."
-            ];
-        case 3:
-            return [
-                "Giải thích quy chế game 9% Đơn Độc. Enforce im lặng tuyệt đối.",
-                "Lần lượt bấm bắt đầu 3 tình huống. Mỗi lượt đếm ngược 5 giây làm bài độc lập.",
-                "Học sinh khoanh Option 1 hoặc 2 vào bảng C1-B trước khi chuông hết giờ kêu.",
-                "GV đối chất Peak cảm xúc ở cuối game: Hỏi về sự lưỡng lự khi thấy số đông hùa."
-            ];
-        case 4:
-            return [
-                "Yêu cầu thám tử thảo luận cặp đôi ngồi cạnh trong 2 phút về phản xạ cơ thể.",
-                "Học sinh ghi nhận ít nhất 2 từ khóa sinh lý vào vùng C2-A trên phiếu.",
-                "GV quét cơ thể trên màn hình projector, click để debrief nhanh các điểm Não, Tim, Tay."
-            ];
-        case 5:
-            return [
-                "Dẫn dắt phân tích: Vì sao câu 3 (group chat tẩy chay) kéo mạnh hơn câu 1?",
-                "Gom cụm ý kiến học sinh (Sức nặng quan hệ, Độ gần không gian, Số lượng bạn kéo).",
-                "Định danh chính thức mô hình S x I x N. Yêu cầu khoanh cẩm nang C2-B.",
-                "Kích hoạt thử nghiệm KHIÊN TỰ CHỦ 3 GIÂY để học sinh thực hành hít thở sâu."
-            ];
-        case 6:
-            return [
-                "Đọc hồ sơ case study của Minh. Chia nhóm 4 tại chỗ thảo luận trong 5 phút.",
-                "Nhóm cùng đánh giá S, I, N và phác thảo radar chart SIN tại vùng C2-C.",
-                "Điều chỉnh đồ thị radar trên màn hình để phản ánh phân tích thực tế.",
-                "Yêu cầu thám tử chốt đáp án kết luận can thiệp ghi vào phiếu C2-C."
-            ];
-        case 7:
-            return [
-                "Chuyển lớp sang không gian im lặng sâu (Silence-heavy).",
-                "Bấm bắt đầu timer 5 phút đếm ngược suy ngẫm cá nhân tĩnh lặng.",
-                "Học sinh viết 2 câu tự vấn và ký tên cam kết tự chủ thầm lặng vào thẻ C3-A.",
-                "GV đứng im lặng cuối lớp giám sát, tuyệt đối không đi lại giảng giải lớn tiếng."
-            ];
-        case 8:
-            return [
-                "Hướng dẫn học sinh gấp đôi Thẻ tự chủ C3-A dọc theo nếp gấp nét đứt.",
-                "Học sinh kẹp gọn gàng tấm thẻ thám tử bảo mật vào vở học của mình.",
-                "Đọc thông điệp kết bài của thám tử. Tránh hô hào ồn ào.",
-                "Nhấn nút 'ĐÓNG MÀN HÌNH' để giải phóng sự tập trung và kết thúc tiết học."
-            ];
-        default:
-            return [];
-    }
 }
 
 // Load dynamic rebuttals based on phase questions

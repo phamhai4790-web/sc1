@@ -477,12 +477,63 @@
                 <!-- Cockpit Content Columns -->
                 <div class="cockpit-scroll-area">
                     
+                    <!-- Mini Worksheet Tri-fold Map Widget -->
+                    <div class="cockpit-section">
+                        <h3><i data-lucide="map"></i> SƠ ĐỒ ĐỊNH VỊ PHIẾU HỌC TẬP (A4 TRI-FOLD)</h3>
+                        <p class="section-hint">Vùng phát sáng nhấp nháy chỉ rõ vị trí học sinh viết bài trên phiếu học tập thực tế:</p>
+                        <div class="mini-worksheet-map">
+                            <!-- Column 1 (Front Side of Tri-fold) -->
+                            <div class="mini-ws-column" id="ws-col-1">
+                                <span class="col-label">MẶT TRƯỚC (CỘT 1)</span>
+                                <div class="ws-region" id="ws-region-C1-Header">NHÃN THÁM TỬ</div>
+                                <div class="ws-region" id="ws-region-C1-A">TRẮC NGHIỆM THỊ GIÁC (X)</div>
+                                <div class="ws-region" id="ws-region-C1-B">9% ĐƠN ĐỘC (CÂU 1-3)</div>
+                            </div>
+                            <!-- Column 2 (Back Side - Col 2) -->
+                            <div class="mini-ws-column" id="ws-col-2">
+                                <span class="col-label">MẶT SAU (CỘT 2)</span>
+                                <div class="ws-region" id="ws-region-C2-A">PHẢN TỰ CƠ THỂ</div>
+                                <div class="ws-region" id="ws-region-C2-B">CẨM NANG SIN</div>
+                                <div class="ws-region" id="ws-region-C2-C">RADAR & KẾT LUẬN</div>
+                            </div>
+                            <!-- Column 3 (Back Side - Col 3) -->
+                            <div class="mini-ws-column" id="ws-col-3">
+                                <span class="col-label">MẶT SAU (CỘT 3)</span>
+                                <div class="ws-region" id="ws-region-C3-A">THẺ TỰ CHỦ CÁ NHÂN</div>
+                                <div class="ws-region-dashed" id="ws-region-C3-Fold">ĐƯỜNG NẾP GẤP XÉ</div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Facilitation Steps Section -->
                     <div class="cockpit-section">
-                        <h3><i data-lucide="graduation-cap"></i> CHỈ DẪN NGHIỆP VỤ SƯ PHẠM</h3>
-                        <ul class="facilitation-steps-list" id="facilitationSteps">
-                            <!-- Dynamic facilitation guide will load here -->
-                        </ul>
+                        <h3><i data-lucide="graduation-cap"></i> TIẾN TRÌNH HƯỚNG DẪN SƯ PHẠM</h3>
+                        
+                        <div class="facilitation-schema-block">
+                            <!-- SAY Block -->
+                            <div class="schema-box say-box">
+                                <div class="schema-box-title"><i data-lucide="message-square"></i> GV NÓI (SAY)</div>
+                                <div class="schema-box-content" id="schemaSay">"Lời nói trực tiếp của giáo viên..."</div>
+                            </div>
+                            
+                            <!-- DO Block -->
+                            <div class="schema-box do-box">
+                                <div class="schema-box-title"><i data-lucide="check-square"></i> GV LÀM (DO)</div>
+                                <div class="schema-box-content" id="schemaDo">Hành động của giáo viên...</div>
+                            </div>
+                            
+                            <!-- OBSERVE Block -->
+                            <div class="schema-box observe-box">
+                                <div class="schema-box-title"><i data-lucide="eye"></i> GV QUAN SÁT (OBSERVE)</div>
+                                <div class="schema-box-content" id="schemaObserve">Tín hiệu cần quan sát ở học sinh...</div>
+                            </div>
+                            
+                            <!-- IF STUCK Block -->
+                            <div class="schema-box stuck-box">
+                                <div class="schema-box-title"><i data-lucide="shield-alert"></i> NẾU HỌC SINH BẾ TẮC (IF STUCK)</div>
+                                <div class="schema-box-content" id="schemaStuck">Giải pháp xử lý tình huống...</div>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Instant Student Response Rebuttals -->

@@ -19,9 +19,12 @@
       "subtitle": "Kích hoạt cảm xúc tò mò & ngập ngừng",
       "duration": "3 phút",
       "energy": "Cao",
-      "constraints": {
-        "disallowed": ["Giải thích lý thuyết sớm", "Đặt tên công khai áp lực bạn bè"],
-        "must_preserve": ["Tính mơ hồ", "Sự ngập ngừng tự nhiên"]
+      "target_worksheet_region": "C1-A",
+      "facilitation": {
+        "say": "Chào các thám tử, hôm nay chúng ta có một thử thách thị giác đơn giản. Các em hãy quan sát kỹ đường thẳng X và cho thầy biết đường nào trong 3 đường A, B, C có độ dài tương đương.",
+        "do": "Yêu cầu học sinh mở mặt trước phiếu học tập và dùng bút khoanh tròn đáp án lựa chọn độc lập ở ô tròn phía trên bên trái (khu vực khoanh đáp án thử thách thị giác). Bấm nút kích hoạt biểu quyết số đông 89% trên projector sau khi học sinh làm xong.",
+        "observe": "Quan sát xem có học sinh nào rụt tay lo lắng hoặc tẩy xóa đáp án trên phiếu khi thấy kết quả biểu quyết 89% chọn A hiển thị trên màn hình hay không.",
+        "if_stuck": "Nếu học sinh ngồi chờ xem các bạn chọn gì mới khoanh để đảm bảo an toàn, GV gõ nhẹ thước: 'Mỗi thám tử có 10 giây đưa ra lựa chọn độc lập trên phiếu trước, bắt đầu!'"
       }
     },
     {
@@ -30,9 +33,12 @@
       "subtitle": "Định vị vai trò & bối cảnh con rối",
       "duration": "2 phút",
       "energy": "Trung bình",
-      "constraints": {
-        "disallowed": ["Trò chơi tương tác số"],
-        "must_preserve": ["Sự đắm chìm bối cảnh thám tử"]
+      "target_worksheet_region": "C1-Header",
+      "facilitation": {
+        "say": "Chính thức kích hoạt chuyên án! Kể từ giây phút này, toàn lớp học sẽ bước vào vai Đội Thám tử Tư duy Nova. Nhiệm vụ của chúng ta là điều tra kẻ giật dây vô hình đứng sau các hành vi hùa theo đám đông.",
+        "do": "Hướng dẫn học sinh điền đầy đủ thông tin Họ tên và Lớp vào góc nhãn bìa thám tử ở phần trên cùng của phiếu học tập để xác nhận cam kết nhận hồ sơ chuyên án.",
+        "observe": "Đảm bảo 100% học sinh đã có bút viết sẵn sàng và hoàn tất việc ghi tên nhãn thám tử cá nhân.",
+        "if_stuck": "Nếu học sinh cảm thấy bối rối về vai diễn, GV nhắc nhở nghiêm túc: 'Một thám tử Nova chuyên nghiệp luôn bắt đầu bằng việc điền đầy đủ danh tính vào hồ sơ chuyên án của mình. Hãy ghi tên em.'"
       }
     },
     {
@@ -41,9 +47,12 @@
       "subtitle": "Thử thách 9% Đơn Độc",
       "duration": "6 phút",
       "energy": "Cực đại",
-      "constraints": {
-        "disallowed": ["Chia sẻ công khai lựa chọn", "Tiết lộ áp lực bạn bè lên màn hình"],
-        "must_preserve": ["Sự lưỡng lự ngắn hạn", "Quyền riêng tư lựa chọn"]
+      "target_worksheet_region": "C1-B",
+      "facilitation": {
+        "say": "Chúng ta chuẩn bị bước vào hiện trường mô phỏng game '9% Đơn Độc'. Thử thách yêu cầu sự im lặng tuyệt đối. Các em lắng nghe tình huống và khoanh nhanh đáp án 1 hoặc 2 trên phiếu học tập trong 5 giây.",
+        "do": "Đọc to từng tình huống (SCN-2, SCN-3, SCN-4). Kích hoạt đếm ngược 5 giây trên màn hình cho mỗi lượt. Giữ im lặng tuyệt đối trong lúc học sinh làm bài cá nhân.",
+        "observe": "Theo dõi xem học sinh có nhìn bài nhau hoặc bàn tán mất trật tự không. Đảm bảo học sinh khoanh kín đáp án tại bảng trắc nghiệm lựa chọn cá nhân ở khu vực giữa của mặt trước phiếu.",
+        "if_stuck": "Nếu có học sinh trao đổi hoặc do dự quá thời gian, gõ thước lớn: 'Đây là bài kiểm tra bảo mật thông tin thám tử. Hết giờ của lượt chơi này, không nhìn bài bạn!'"
       }
     },
     {
@@ -52,9 +61,12 @@
       "subtitle": "Tự nhận thức phản xạ sinh lý",
       "duration": "4 phút",
       "energy": "Trung bình",
-      "constraints": {
-        "disallowed": ["Phản hồi phán xét học sinh"],
-        "must_preserve": ["Nhận thức phản ứng cơ thể", "Tính chân thật"]
+      "target_worksheet_region": "C2-A",
+      "facilitation": {
+        "say": "Khi thấy đa số chọn hùa theo, cơ thể em có phát tín hiệu cảnh báo nào không? Hãy quay sang bạn ngồi cạnh, chia sẻ nhanh về cảm giác ngón tay, tim đập hay nhịp thở của mình lúc đó.",
+        "do": "Kích hoạt thảo luận nhóm đôi tại chỗ trong 2 phút. Sau đó gọi 2-3 học sinh chia sẻ nhanh. Click vào các điểm phát sáng trên màn hình (Não, Tim, Tay) để debrief và chuẩn hóa.",
+        "observe": "Quan sát học sinh quay sang trao đổi cởi mở. Đảm bảo học sinh tự ghi ít nhất 2 phản ứng sinh lý cơ thể vào các dòng kẻ ở phần trên cùng của mặt sau phiếu học tập.",
+        "if_stuck": "Nếu học sinh lúng túng không gọi tên được phản ứng cơ thể, GV gợi ý: 'Hãy nhớ lại lúc đếm ngược 5 giây ở câu 3, tim em đập nhanh hay tay em có run rẩy ngập ngừng không? Ghi nhận cảm giác đó.'"
       }
     },
     {
@@ -63,9 +75,12 @@
       "subtitle": "Định danh mô hình lực kéo",
       "duration": "5 phút",
       "energy": "Trung bình",
-      "constraints": {
-        "disallowed": ["Giảng giải thụ động", "Tiết lộ khung lý thuyết trước phân tích"],
-        "must_preserve": ["Luồng logic quy nạp"]
+      "target_worksheet_region": "C2-B",
+      "facilitation": {
+        "say": "Vậy kẻ giật dây vô hình tạo ra lực kéo từ những yếu tố nào? Hãy cùng ghép các bằng chứng từ hiện trường vào hồ sơ phân tích S, I, N.",
+        "do": "Dẫn dắt học sinh tương tác ghép bằng chứng. Định danh chính thức mô hình S x I x N. Hướng dẫn học sinh khoanh tròn các chữ cái S, I, N tương ứng trong khung cẩm nang ở giữa mặt sau phiếu học tập.",
+        "observe": "Theo dõi mức độ hiểu bài của học sinh thông qua việc ghép đúng các biến số. Đảm bảo cả lớp hoàn thành khoanh cẩm nang.",
+        "if_stuck": "Nếu học sinh không nhớ ý nghĩa các chữ cái, GV hướng dẫn: 'S là Sức nặng mối quan hệ (bạn thân kéo mạnh hơn bạn thường), I là Độ gần (ngồi cạnh nhau rủ trực tiếp), N là Số lượng người kéo.'"
       }
     },
     {
@@ -74,9 +89,12 @@
       "subtitle": "Phân tích chuyên án nhân vật Minh",
       "duration": "6 phút",
       "energy": "Trung bình",
-      "constraints": {
-        "disallowed": ["Giáo viên đưa đáp án trực tiếp"],
-        "must_preserve": ["Sự cộng tác đồng thuận", "Bản đồ hóa lực tác động"]
+      "target_worksheet_region": "C2-C",
+      "facilitation": {
+        "say": "Nhân vật Minh đang bị kéo bởi nhóm bạn thân. Các nhóm hãy thảo luận trong 5 phút để phác họa bản đồ radar chart SIN và đề xuất giải pháp can thiệp cho Minh.",
+        "do": "Chia nhóm 4 tại chỗ (quay bàn trên xuống bàn dưới). Bấm timer 5 phút. Di chuyển xung quanh để hỗ trợ vẽ radar chart. Đọc to kết luận can thiệp của một vài nhóm tốt.",
+        "observe": "Giám sát các bàn vẽ đồ thị radar tại góc dưới mặt sau phiếu học tập và thảo luận viết dòng kết luận can thiệp.",
+        "if_stuck": "Nếu nhóm tranh cãi ồn ào quá giờ hoặc bế tắc không thống nhất, GV can thiệp: 'Áp dụng quy chế thám tử đại diện bàn (Representative Decision). Thám tử cầm bút có quyền chốt đáp án cuối cùng để kịp báo cáo.'"
       }
     },
     {
@@ -85,9 +103,12 @@
       "subtitle": "Cam kết tự chủ cá nhân",
       "duration": "6 phút",
       "energy": "Rất thấp",
-      "constraints": {
-        "disallowed": ["Nói lớn", "Chia sẻ công khai", "Tiết lộ áp lực"],
-        "must_preserve": ["Sự im lặng tuyệt đối", "Sự riêng tư cam kết"]
+      "target_worksheet_region": "C3-A",
+      "facilitation": {
+        "say": "Bây giờ là không gian thầm lặng dành riêng cho mỗi thám tử. Hãy tự vấn bản thân về một lực kéo đang ảnh hưởng tới em, viết 2 câu tự hỏi và ký tên cam kết bảo mật vào Thẻ tự chủ.",
+        "do": "Kích hoạt timer 5 phút im lặng sâu. Tắt các hiệu ứng động gây loãng trên projector. GV đứng im lặng ở cuối lớp, không đi lại nói lớn gây mất tập trung.",
+        "observe": "Theo dõi không khí im lặng phản tư của cả lớp. Đảm bảo học sinh viết đầy đủ nội dung tự vấn và ký tên vào khung thẻ thám tử ở phần ngoài cùng bên phải của mặt sau phiếu học tập.",
+        "if_stuck": "Nếu có học sinh làm ồn hoặc phân tâm, GV không dùng lời nói lớn mà đứng yên, dùng cử chỉ phi ngôn ngữ (chỉ tay nhẹ lên màn hình hoặc gõ nhẹ vào khung ví dụ trên phiếu của học sinh đó)."
       }
     },
     {
@@ -96,9 +117,12 @@
       "subtitle": "Gấp cất hồ sơ tự vệ cá nhân",
       "duration": "3 phút",
       "energy": "Thấp",
-      "constraints": {
-        "disallowed": ["Hô khẩu hiệu tập thể", "Tuyên thệ ồn ào", "Hoạt động náo nhiệt"],
-        "must_preserve": ["Cam kết tự quản lâu dài"]
+      "target_worksheet_region": "C3-Fold",
+      "facilitation": {
+        "say": "Khi đồng hồ cát đã dừng, tấm thẻ này chính là cẩm nang phòng vệ cá nhân của các em. Hãy gấp tấm thẻ này lại và giữ an toàn cho riêng mình.",
+        "do": "Hướng dẫn học sinh thao tác gấp đôi phần Thẻ tự chủ cá nhân dọc theo nếp gấp nét đứt ở góc phải của mặt sau phiếu học tập. Đọc thông điệp kết bài lắng đọng. Tắt màn hình trình chiếu.",
+        "observe": "Đảm bảo 100% học sinh gấp đôi thẻ và kẹp gọn gàng vào vở học. Tuyệt đối tránh các hoạt động hô khẩu hiệu tập thể hay đọc tuyên thệ ồn ào.",
+        "if_stuck": "Nếu học sinh lúng túng chưa biết cách gấp, GV hướng dẫn trực quan: 'Các em gấp dọc theo đường nét đứt phân chia ở cột thứ 3 bên phải phiếu học tập. Gấp ngược ra sau và kẹp vào vở.'"
       }
     }
   ],
@@ -125,7 +149,7 @@
     },
     {
       "id": "SCN-3",
-      "text": "Cả nhóm bạn rủ mua một đôi giày hiệu đắt tiền đang là 'hot trend' để làm đồng phục nhóm. Nếu không mua, em sợ mình sẽ lạc lõng và bị xem là 'nhà quê'.",
+      "text": "Cả nhóm bạn rủ mua một đôi giày hiệu đắt tiền đang là 'hot trend' để làm đồng phục nhóm. Nếu không mua, em sợ mình sẽ lạc lõng và bị xem là 'nhã quê'.",
       "crowd_pressure": "88% học sinh đòi bố mẹ mua bằng được để tránh bị coi thường.",
       "choices": {
         "1": "Chọn xin bố mẹ mua giày hiệu bằng được",
@@ -267,13 +291,13 @@
   "checkpoints": [
     {
       "phase": 1,
-      "must_happen": "Học sinh khoanh đáp án tại C1-A trước khi biết khảo sát đa số 89%.",
-      "failure_risk": "Học sinh ngồi chờ đa số giơ tay mới khoanh để an toàn.",
+      "must_happen": "Học sinh khoanh đáp án cá nhân trước khi biết khảo sát đa số 89%.",
+      "failure_risk": "Học sinh ngồi chờ đa số giơ tay mới khoanh để đảm bảo an toàn.",
       "recovery": "GV yêu cầu HS đặt bút khoanh ngay lập tức: '10 giây thám tử độc lập khoanh đáp án, bắt đầu!'"
     },
     {
       "phase": 3,
-      "must_happen": "Học sinh khoanh đáp án độc lập tại C1-B trong 5 giây im lặng cho mỗi tình huống.",
+      "must_happen": "Học sinh khoanh đáp án độc lập tại khu vực trắc nghiệm game trong 5 giây im lặng cho mỗi tình huống.",
       "failure_risk": "Học sinh nhìn bài nhau, trao đổi đáp án hoặc bị phân tâm quá 5s.",
       "recovery": "GV gõ thước lớn báo hiệu hết giờ của từng lượt, nhắc nhở: 'Đây là bài kiểm tra bảo mật, không trao đổi!'"
     },
@@ -281,14 +305,14 @@
       "phase": 7,
       "must_happen": "Cả lớp im lặng tuyệt đối làm bài tự vấn cá nhân trong 5 phút.",
       "failure_risk": "Học sinh làm ồn, hỏi bạn, hoặc giáo viên đi lại giảng giải quá nhiều.",
-      "recovery": "GV đứng im tại chỗ ở cuối lớp, chỉ tay lên màn hình hoặc chỉ tay vào ví dụ SIN trên phiếu của HS để hướng dẫn phi ngôn ngữ."
+      "recovery": "GV đứng im tại chỗ ở cuối lớp, chỉ tay lên màn hình hoặc chỉ tay vào ví dụ minh họa trên phiếu của HS để hướng dẫn phi ngôn ngữ."
     }
   ],
   "risks": [
     {
       "title": "Tranh cãi nhóm gây quá giờ (Pha 6)",
       "trigger": "Học sinh tranh luận lớn tiếng, đại diện nhóm lúng túng chưa viết được dòng nào khi timer trôi qua 3 phút.",
-      "action": "GV tiến đến nhóm và nhắc nhở: 'Áp dụng quy chế thám tử đại diện bàn (Representative Decision). Thám tử cầm bút được quyền chốt đáp án cuối cùng ghi vào C2-C.'"
+      "action": "GV tiến đến nhóm và nhắc nhở: 'Áp dụng quy chế thám tử đại diện bàn. Thám tử cầm bút được quyền chốt đáp án cuối cùng ghi vào kết luận nhóm.'"
     },
     {
       "title": "Ồn ào khi chuyển sang im lặng (Pha 7)",
