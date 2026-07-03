@@ -172,6 +172,12 @@
         "if_stuck": [
           "Nếu có học sinh hỏi han thảo luận, GV chỉ tay lên bảng hiệu im lặng: 'Tuyệt đối bảo mật lựa chọn thám tử.'"
         ]
+      },
+      "activity_intro": {
+        "activity_name": "Game 9% Đơn Độc",
+        "preparation": "Phiếu học tập A4, bút chì",
+        "grouping": "Cá nhân (Quy chế thám tử độc lập)",
+        "duration": "5 phút"
       }
     },
     {
@@ -198,6 +204,16 @@
         ],
         "if_stuck": [
           "GV nhắc nhở: 'Lựa chọn đầu tiên xuất hiện trong đầu chính là phản xạ chân thực nhất. Hãy tin vào ranh giới của em.'"
+        ]
+      },
+      "how_to": {
+        "steps": [
+          "GV đọc to tình huống giả lập trên bảng.",
+          "Học sinh có 5 giây đưa ra quyết định độc lập.",
+          "Bút chì khoanh kín vào ô lựa chọn trên phiếu C1-B."
+        ],
+        "outputs": [
+          "3 lượt khoanh trắc nghiệm trên phiếu học tập."
         ]
       }
     },
@@ -646,6 +662,12 @@
         "if_stuck": [
           "Nếu có nhóm ngồi im lặng chưa vẽ, GV khơi gợi: 'Hãy đọc kỹ dữ kiện: Minh bị kéo bởi nhóm bạn thân chơi từ nhỏ, độ mạnh S sẽ ở mức mấy điểm?'"
         ]
+      },
+      "activity_intro": {
+        "activity_name": "Bản đồ Radar Can thiệp",
+        "preparation": "Biểu đồ radar kéo, bút viết phiếu C2-C",
+        "grouping": "Nhóm 4 học sinh (Thảo luận bàn)",
+        "duration": "7 phút"
       }
     },
     {
@@ -672,6 +694,17 @@
         ],
         "if_stuck": [
           "GV định hướng: 'Nếu có mâu thuẫn ý kiến không thống nhất, trưởng nhóm cầm bút được quyền quyết định chốt đáp án để hoàn thành đúng giờ.'"
+        ]
+      },
+      "how_to": {
+        "steps": [
+          "Đọc hồ sơ lực kéo của đối tượng Minh.",
+          "Sử dụng radar kéo để mô phỏng sự dịch chuyển lực kéo.",
+          "Thảo luận nhóm đề xuất biến số cần can thiệp để giúp Minh."
+        ],
+        "outputs": [
+          "Bản đồ đồ thị radar lực kéo được vẽ lại.",
+          "1 phương án can thiệp nhóm viết vào ô C2-C."
         ]
       }
     },

@@ -277,30 +277,64 @@ function goToSlide(slideIndex) {
         const overlay = document.getElementById("workspaceInfoOverlay");
         if (slide.screenState === "setup" || slide.screenState === "rules" || slide.screenState === "transition") {
             overlay.classList.remove("hidden");
-            document.getElementById("infoOverlayBadge").textContent = slide.blockId.toUpperCase();
             
-            let titleText = "";
-            let bullets = [];
-            if (slide.screenState === "setup") {
-                titleText = "GIỚI THIỆU HOẠT ĐỘNG CHUYÊN ÁN";
-                bullets = slide.cockpit.say;
-            } else if (slide.screenState === "rules") {
-                titleText = "QUY TẮC PHÒNG VỆ THÁM TỬ";
-                bullets = slide.cockpit.do;
+            // Hide all sub-containers first
+            document.getElementById("actIntroContainer").classList.add("hidden");
+            document.getElementById("actHowToContainer").classList.add("hidden");
+            document.getElementById("actGenericContainer").classList.add("hidden");
+            
+            if (slide.screenState === "setup" && slide.activity_intro) {
+                // ACT-01 Activity Introduction
+                const intro = document.getElementById("actIntroContainer");
+                intro.classList.remove("hidden");
+                document.getElementById("infoOverlayTitle").textContent = slide.activity_intro.activity_name || slide.blockId;
+                document.getElementById("infoOverlayPrep").textContent = slide.activity_intro.preparation || "N/A";
+                document.getElementById("infoOverlayGroup").textContent = slide.activity_intro.grouping || "N/A";
+                document.getElementById("infoOverlayDur").textContent = slide.activity_intro.duration || "N/A";
+            } else if (slide.screenState === "rules" && slide.how_to) {
+                // ACT-02 How To
+                const howTo = document.getElementById("actHowToContainer");
+                howTo.classList.remove("hidden");
+                
+                const stepsBox = document.getElementById("infoOverlaySteps");
+                stepsBox.innerHTML = "";
+                if (slide.how_to.steps) {
+                    slide.how_to.steps.forEach((step, stepIdx) => {
+                        const div = document.createElement("div");
+                        div.className = "info-bullet-item";
+                        div.innerHTML = `<span style="color: var(--color-cyan); font-family: 'Fira Code', monospace; font-weight: bold; margin-right: 8px;">0${stepIdx + 1}.</span> ${step}`;
+                        stepsBox.appendChild(div);
+                    });
+                }
+                
+                const outputsBox = document.getElementById("infoOverlayOutputs");
+                outputsBox.innerHTML = "";
+                if (slide.how_to.outputs) {
+                    slide.how_to.outputs.forEach(output => {
+                        const div = document.createElement("div");
+                        div.style.marginBottom = "4px";
+                        div.innerHTML = `<i data-lucide="check-square" style="width: 12px; height: 12px; display: inline-block; vertical-align: middle; margin-right: 6px; color: var(--color-cyan);"></i> ${output}`;
+                        outputsBox.appendChild(div);
+                    });
+                }
             } else {
-                titleText = "CHUYỂN GIAO TIẾN TRÌNH";
-                bullets = slide.cockpit.say;
+                // ACT-05 Transition / Generic
+                const generic = document.getElementById("actGenericContainer");
+                generic.classList.remove("hidden");
+                document.getElementById("infoOverlayBadge").textContent = slide.blockId ? slide.blockId.toUpperCase() : "TRANSITION";
+                document.getElementById("infoOverlayGenericTitle").textContent = slide.id === "p3-game-debrief" ? "KẾT QUẢ ÁP LỰC ĐÁM ĐÔNG" : "CHUYỂN GIAO TIẾN TRÌNH";
+                
+                const bulletsBox = document.getElementById("infoOverlayBullets");
+                bulletsBox.innerHTML = "";
+                const bullets = (slide.cockpit ? slide.cockpit.say : []) || [];
+                bullets.forEach(b => {
+                    const div = document.createElement("div");
+                    div.className = "info-bullet-item";
+                    div.textContent = b;
+                    bulletsBox.appendChild(div);
+                });
             }
-            document.getElementById("infoOverlayTitle").textContent = titleText;
-            
-            const bulletsBox = document.getElementById("infoOverlayBullets");
-            bulletsBox.innerHTML = "";
-            bullets.forEach(b => {
-                const div = document.createElement("div");
-                div.className = "info-bullet-item";
-                div.textContent = b;
-                bulletsBox.appendChild(div);
-            });
+            lucide.createIcons();
         } else {
             overlay.classList.add("hidden");
         }
@@ -1535,6 +1569,12 @@ const fallbackSlides = [
       "if_stuck": [
         "Nếu có học sinh hỏi han thảo luận, GV chỉ tay lên bảng hiệu im lặng: 'Tuyệt đối bảo mật lựa chọn thám tử.'"
       ]
+    },
+    "activity_intro": {
+      "activity_name": "Game 9% Đơn Độc",
+      "preparation": "Phiếu học tập A4, bút chì",
+      "grouping": "Cá nhân (Quy chế thám tử độc lập)",
+      "duration": "5 phút"
     }
   },
   {
@@ -1561,6 +1601,16 @@ const fallbackSlides = [
       ],
       "if_stuck": [
         "GV nhắc nhở: 'Lựa chọn đầu tiên xuất hiện trong đầu chính là phản xạ chân thực nhất. Hãy tin vào ranh giới của em.'"
+      ]
+    },
+    "how_to": {
+      "steps": [
+        "GV đọc to tình huống giả lập trên bảng.",
+        "Học sinh có 5 giây đưa ra quyết định độc lập.",
+        "Bút chì khoanh kín vào ô lựa chọn trên phiếu C1-B."
+      ],
+      "outputs": [
+        "3 lượt khoanh trắc nghiệm trên phiếu học tập."
       ]
     }
   },
@@ -2009,6 +2059,12 @@ const fallbackSlides = [
       "if_stuck": [
         "Nếu có nhóm ngồi im lặng chưa vẽ, GV khơi gợi: 'Hãy đọc kỹ dữ kiện: Minh bị kéo bởi nhóm bạn thân chơi từ nhỏ, độ mạnh S sẽ ở mức mấy điểm?'"
       ]
+    },
+    "activity_intro": {
+      "activity_name": "Bản đồ Radar Can thiệp",
+      "preparation": "Biểu đồ radar kéo, bút viết phiếu C2-C",
+      "grouping": "Nhóm 4 học sinh (Thảo luận bàn)",
+      "duration": "7 phút"
     }
   },
   {
@@ -2035,6 +2091,17 @@ const fallbackSlides = [
       ],
       "if_stuck": [
         "GV định hướng: 'Nếu có mâu thuẫn ý kiến không thống nhất, trưởng nhóm cầm bút được quyền quyết định chốt đáp án để hoàn thành đúng giờ.'"
+      ]
+    },
+    "how_to": {
+      "steps": [
+        "Đọc hồ sơ lực kéo của đối tượng Minh.",
+        "Sử dụng radar kéo để mô phỏng sự dịch chuyển lực kéo.",
+        "Thảo luận nhóm đề xuất biến số cần can thiệp để giúp Minh."
+      ],
+      "outputs": [
+        "Bản đồ đồ thị radar lực kéo được vẽ lại.",
+        "1 phương án can thiệp nhóm viết vào ô C2-C."
       ]
     }
   },
