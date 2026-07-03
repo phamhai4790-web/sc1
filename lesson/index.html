@@ -89,40 +89,51 @@
 
                             <!-- TEMPLATE: Pre-Lesson Big Question (Asch Visual Challenge) -->
                             <div class="slide-pane hidden" id="template-pre-big-question">
-                                <div class="visual-challenge-container">
-                                    <div class="lines-layout">
-                                        <div class="line-card" id="refLineCard">
-                                            <span class="line-label">ĐƯỜNG THẰNG X</span>
-                                            <div class="line-visual ref-line" style="height: 140px;"></div>
-                                        </div>
-                                        <div class="comparison-options">
-                                            <button class="option-line-btn" data-choice="A">
-                                                <span class="opt-id">A</span>
-                                                <div class="line-visual opt-line" style="height: 110px;"></div>
-                                                <span class="opt-label">Đường A</span>
-                                            </button>
-                                            <button class="option-line-btn" data-choice="B">
-                                                <span class="opt-id">B</span>
-                                                <div class="line-visual opt-line" style="height: 140px;"></div>
-                                                <span class="opt-label">Đường B (Đúng)</span>
-                                            </button>
-                                            <button class="option-line-btn" data-choice="C">
-                                                <span class="opt-id">C</span>
-                                                <div class="line-visual opt-line" style="height: 170px;"></div>
-                                                <span class="opt-label">Đường C</span>
-                                            </button>
+                                <div class="welcome-hero-container visual-split-grid" style="align-items: stretch;">
+                                    <!-- Left Column: Asch briefing room illustration -->
+                                    <div class="game-visual-column">
+                                        <div class="visual-art-frame">
+                                            <img src="assets/asch_test_visual.png" alt="Asch Holographic lines projection" class="scenario-art-image" />
                                         </div>
                                     </div>
-                                    <div class="investigation-report-panel">
-                                        <h3><i data-lucide="database"></i> Báo cáo hiện trường: Hồ sơ Bằng chứng Cột 1 (C1-A)</h3>
-                                        <p>Khoanh đáp án độc lập vào vùng <strong>C1-A</strong> trước khi tiến hành tập hợp biểu quyết.</p>
-                                        
-                                        <div class="interactive-results hidden" id="aschResults">
-                                            <div class="p-1-flash-warning">
-                                                <i data-lucide="alert-triangle"></i>
-                                                <span>KẾT QUẢ KHẢO SÁT SỐ ĐÔNG: 89% BẦU CHỌN ĐÁP ÁN A!</span>
+                                    
+                                    <!-- Right Column: Interactive options & HUD reports -->
+                                    <div class="welcome-hud-details" style="display: flex; flex-direction: column; justify-content: center; gap: 15px; text-align: left; padding: 10px;">
+                                        <div class="lines-layout" style="display: flex; gap: 15px; width: 100%;">
+                                            <div class="line-card" id="refLineCard" style="flex: 0.8; padding: 10px;">
+                                                <span class="line-label" style="font-size: 8px;">ĐƯỜNG X</span>
+                                                <div class="line-visual ref-line" style="height: 100px;"></div>
                                             </div>
-                                            <p class="explanation-hint">Hầu hết các thám tử đều định chọn B, nhưng nhịp tim dao động và lo lắng khi thấy đa số chọn A.</p>
+                                            <div class="comparison-options" style="flex: 2; display: flex; gap: 10px;">
+                                                <button class="option-line-btn" data-choice="A" style="padding: 8px;">
+                                                    <span class="opt-id">A</span>
+                                                    <div class="line-visual opt-line" style="height: 80px;"></div>
+                                                    <span class="opt-label" style="font-size: 8px;">Đường A</span>
+                                                </button>
+                                                <button class="option-line-btn" data-choice="B" style="padding: 8px;">
+                                                    <span class="opt-id">B</span>
+                                                    <div class="line-visual opt-line" style="height: 100px;"></div>
+                                                    <span class="opt-label" style="font-size: 8px;">Đường B</span>
+                                                </button>
+                                                <button class="option-line-btn" data-choice="C" style="padding: 8px;">
+                                                    <span class="opt-id">C</span>
+                                                    <div class="line-visual opt-line" style="height: 120px;"></div>
+                                                    <span class="opt-label" style="font-size: 8px;">Đường C</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="investigation-report-panel" style="margin-top: 10px; padding: 12px;">
+                                            <h3 style="font-size: 11px; margin-bottom: 5px;"><i data-lucide="database"></i> VÙNG KHOANH TRẮC NGHIỆM C1-A</h3>
+                                            <p style="font-size: 10px; line-height: 1.3;">Khoanh độc lập vào vùng <strong>C1-A</strong> trước khi tiến hành biểu quyết.</p>
+                                            
+                                            <div class="interactive-results hidden" id="aschResults" style="margin-top: 10px;">
+                                                <div class="p-1-flash-warning" style="padding: 8px; margin-bottom: 8px; font-size: 10px; display: flex; align-items: center; gap: 5px;">
+                                                    <i data-lucide="alert-triangle" style="width: 14px; height: 14px;"></i>
+                                                    <span>KẾT QUẢ KHẢO SÁT: 89% ĐÁM ĐÔNG CHỌN ĐÁP ÁN A!</span>
+                                                </div>
+                                                <p class="explanation-hint" style="font-size: 9px; line-height: 1.3;">Cơ thể em lo lắng hay lưỡng lự khi thấy đa số chọn A?</p>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -130,49 +141,30 @@
 
                             <!-- TEMPLATE: Pre-Lesson Role Introduction (Puppet Concept) -->
                             <div class="slide-pane hidden" id="template-pre-role-intro">
-                                <div class="puppet-stage-container">
-                                    <div class="puppet-diagram">
-                                        <!-- Interactive SVG Puppet strings connected to character Minh -->
-                                        <svg class="puppet-svg" viewBox="0 0 400 300">
-                                            <!-- Strings -->
-                                            <line x1="100" y1="20" x2="160" y2="100" class="puppet-string" id="string-S" />
-                                            <line x1="200" y1="20" x2="200" y2="90" class="puppet-string" id="string-I" />
-                                            <line x1="300" y1="20" x2="240" y2="100" class="puppet-string" id="string-N" />
+                                <div class="welcome-hero-container visual-split-grid" style="align-items: stretch;">
+                                    <!-- Left Column: Minh puppet illustration -->
+                                    <div class="game-visual-column">
+                                        <div class="visual-art-frame" style="position: relative;">
+                                            <img src="assets/minh_cords_concept.png" alt="Minh connected to S I N strings" class="scenario-art-image" style="width: 100%; height: 100%; object-fit: cover;" />
                                             
-                                            <!-- Wooden Crosshead control bar -->
-                                            <rect x="80" y="10" width="240" height="10" rx="3" class="puppet-bar" />
-                                            
-                                            <!-- Character body simplified -->
-                                            <circle cx="200" cy="115" r="25" class="puppet-head" />
-                                            <line x1="200" y1="140" x2="200" y2="210" class="puppet-body" />
-                                            <line x1="200" y1="160" x2="160" y2="105" class="puppet-arm" />
-                                            <line x1="200" y1="160" x2="240" y2="105" class="puppet-arm" />
-                                            <line x1="200" y1="210" x2="170" y2="270" class="puppet-leg" />
-                                            <line x1="200" y1="210" x2="230" y2="270" class="puppet-leg" />
-                                            
-                                            <!-- Labels on strings -->
-                                            <g class="string-tag" id="tag-S" transform="translate(105, 55)">
-                                                <rect x="0" y="0" width="40" height="20" rx="4" class="tag-bg"/>
-                                                <text x="20" y="14" class="tag-text">S</text>
-                                            </g>
-                                            <g class="string-tag" id="tag-I" transform="translate(180, 45)">
-                                                <rect x="0" y="0" width="40" height="20" rx="4" class="tag-bg"/>
-                                                <text x="20" y="14" class="tag-text">I</text>
-                                            </g>
-                                            <g class="string-tag" id="tag-N" transform="translate(255, 55)">
-                                                <rect x="0" y="0" width="40" height="20" rx="4" class="tag-bg"/>
-                                                <text x="20" y="14" class="tag-text">N</text>
-                                            </g>
-                                        </svg>
-                                        <div class="puppet-character-label">Nhân vật: Minh</div>
+                                            <!-- Interactive invisible click hot spots overlying shoulders and head for S, I, N strings! -->
+                                            <button class="puppet-hotspot hotspot-S" data-string="S" style="position: absolute; top: 15%; left: 32%; width: 45px; height: 45px; background: rgba(59, 130, 246, 0.2); border: 2px solid #3b82f6; border-radius: 50%; color: #fff; font-weight: bold; cursor: pointer; font-size: 10px;">S</button>
+                                            <button class="puppet-hotspot hotspot-I" data-string="I" style="position: absolute; top: 10%; left: 48%; width: 45px; height: 45px; background: rgba(6, 182, 212, 0.2); border: 2px solid #06b6d4; border-radius: 50%; color: #fff; font-weight: bold; cursor: pointer; font-size: 10px;">I</button>
+                                            <button class="puppet-hotspot hotspot-N" data-string="N" style="position: absolute; top: 22%; left: 68%; width: 45px; height: 45px; background: rgba(239, 68, 68, 0.2); border: 2px solid #ef4444; border-radius: 50%; color: #fff; font-weight: bold; cursor: pointer; font-size: 10px;">N</button>
+                                        </div>
                                     </div>
-                                    <div class="puppet-inspection-panel">
-                                        <h3><i data-lucide="search"></i> Hồ sơ Con Rối: 3 Sợi Dây Áp Lực</h3>
-                                        <p class="panel-desc">Rà soát và click vào các sợi dây S, I, N để nhận diện lực kéo đang thao túng Minh.</p>
-                                        <div class="inspection-details" id="puppetDetails">
-                                            <div class="inspect-placeholder">
-                                                <i data-lucide="radio" class="sonar-radar"></i>
-                                                <p>ĐANG CHỜ PHÂN TÍCH TÍN HIỆU...<br>Học sinh điền Tên Thám tử lên trang bìa Cột 1.</p>
+                                    
+                                    <!-- Right Column: Interactive Details -->
+                                    <div class="welcome-hud-details" style="display: flex; flex-direction: column; justify-content: center; gap: 15px; text-align: left; padding: 10px;">
+                                        <div class="puppet-inspection-panel" style="margin: 0; padding: 20px; border-radius: 12px; background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.05); width: 100%; height: auto;">
+                                            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 14px; margin-bottom: 5px; color: var(--color-cyan);"><i data-lucide="search" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle;"></i> HỒ SƠ CON RỐI MINH</h3>
+                                            <p class="panel-desc" style="font-size: 10px; color: var(--text-muted); line-height: 1.3; margin-bottom: 15px;">Click vào các nút <strong>S, I, N</strong> phát sáng trên ảnh để phân tích lực kéo tương ứng thao túng Minh.</p>
+                                            
+                                            <div class="inspection-details" id="puppetDetails" style="min-height: 100px;">
+                                                <div class="inspect-placeholder" style="text-align: center; padding: 10px;">
+                                                    <i data-lucide="radio" class="sonar-radar" style="width: 24px; height: 24px; color: var(--color-cyan); margin-bottom: 8px;"></i>
+                                                    <p style="font-size: 9px; line-height: 1.3; font-family: 'Fira Code', monospace; color: var(--text-muted);">ĐANG CHỜ PHÂN TÍCH TÍN HIỆU...<br>Thám tử ký tên nhận nhiệm vụ.</p>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -302,34 +294,30 @@
 
                                 <!-- SlideType: scanner (Body Scanner Phase 4) -->
                                 <div class="workspace-sub hidden" id="sub-workspace-scanner">
-                                    <div class="scanner-stage-container">
-                                        <div class="scanner-visual">
-                                            <div class="human-outline-wrapper">
-                                                <!-- SVG human body outline with glowing nodes -->
-                                                <svg class="body-svg" viewBox="0 0 200 400">
-                                                    <path d="M100 40 C110 40 120 48 120 60 C120 72 110 80 100 80 C90 80 80 72 80 60 C80 48 90 40 100 40 Z 
-                                                             M100 80 L100 95 
-                                                             M60 120 C80 105 120 105 140 120 
-                                                             L150 180 C155 200 145 205 140 190 L130 140
-                                                             L130 240 L145 350 C147 365 137 365 135 350 L120 250 L100 250 L80 250 L65 350 C63 365 53 365 55 350 L70 240 L70 140
-                                                             L60 190 C55 205 45 200 50 180 Z" class="body-outline" />
-                                                    <circle cx="100" cy="60" r="8" class="scanner-node pulse" id="node-brain" />
-                                                    <circle cx="100" cy="120" r="8" class="scanner-node pulse" id="node-heart" />
-                                                    <circle cx="145" cy="190" r="8" class="scanner-node pulse" id="node-hand-r" />
-                                                    <circle cx="55" cy="190" r="8" class="scanner-node pulse" id="node-hand-l" />
-                                                </svg>
-                                                <div class="body-radar-grid"></div>
+                                    <div class="scanner-stage-container visual-split-grid" style="align-items: stretch;">
+                                        <!-- Left Column: Bio-Scanner illustration with hotspots -->
+                                        <div class="game-visual-column">
+                                            <div class="visual-art-frame" style="position: relative;">
+                                                <img src="assets/scanner_capsule_env.png" alt="Futuristic Bio-Scanner Capsule" class="scenario-art-image" style="width: 100%; height: 100%; object-fit: cover;" />
+                                                
+                                                <!-- Interactive glowing hotspot buttons overlaying capsule screen regions -->
+                                                <button class="scanner-hotspot-btn hotspot-brain" data-node="brain" style="position: absolute; top: 31%; left: 43%; width: 40px; height: 40px; background: rgba(234, 179, 8, 0.2); border: 2px solid #eab308; border-radius: 50%; color: #fff; font-weight: bold; cursor: pointer; font-size: 9px; animation: glowPulse 1.5s infinite alternate;">NÃO</button>
+                                                <button class="scanner-hotspot-btn hotspot-heart" data-node="heart" style="position: absolute; top: 41%; left: 43%; width: 40px; height: 40px; background: rgba(239, 68, 68, 0.2); border: 2px solid #ef4444; border-radius: 50%; color: #fff; font-weight: bold; cursor: pointer; font-size: 9px; animation: glowPulse 1.5s infinite alternate;">TIM</button>
+                                                <button class="scanner-hotspot-btn hotspot-hand" data-node="hands" style="position: absolute; top: 52%; left: 35%; width: 45px; height: 40px; background: rgba(6, 182, 212, 0.2); border: 2px solid #06b6d4; border-radius: 8px; color: #fff; font-weight: bold; cursor: pointer; font-size: 9px; animation: glowPulse 1.5s infinite alternate;">TAY</button>
                                             </div>
-                                            <div class="scanner-telemetry-text">SCANNER QUÉT TÍN HIỆU SINH LÝ HỌC</div>
                                         </div>
-                                        <div class="scanner-info-panel">
-                                            <h3><i data-lucide="scan-face"></i> Bản đồ Giải mã Lo âu: Bằng chứng Cột 2 (C2-A)</h3>
-                                            <p class="panel-desc">Click chọn vùng phát sáng (Não, Tim, Bàn tay) để giải mã các phản xạ sinh lý của cơ thể khi đi ngược đám đông.</p>
-                                            
-                                            <div class="scanner-terminal" id="scannerTerminal">
-                                                <div class="terminal-row">
-                                                    <span class="term-prompt">&gt; NOVA_SYSTEM:</span>
-                                                    <span class="term-content text-blink">Đang chờ quét tín hiệu sinh lý...</span>
+                                        
+                                        <!-- Right Column: Info & telemetry output terminal -->
+                                        <div class="welcome-hud-details" style="display: flex; flex-direction: column; justify-content: center; gap: 15px; text-align: left; padding: 10px;">
+                                            <div class="scanner-info-panel" style="margin: 0; padding: 20px; border-radius: 12px; background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.05); width: 100%;">
+                                                <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; margin-bottom: 5px; color: var(--color-cyan);"><i data-lucide="scan-face" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle;"></i> ĐỊNH VỊ PHẢN XẠ C2-A</h3>
+                                                <p class="panel-desc" style="font-size: 10px; color: var(--text-muted); line-height: 1.3; margin-bottom: 15px;">Click chọn vùng phát sáng (Não, Tim, Tay) trên ảnh để quét các phản xạ sinh lý của cơ thể khi đi ngược đám đông.</p>
+                                                
+                                                <div class="scanner-terminal" id="scannerTerminal" style="min-height: 110px; font-family: 'Fira Code', monospace; font-size: 11px; padding: 12px; background: #020406; border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 8px;">
+                                                    <div class="terminal-row">
+                                                        <span class="term-prompt" style="color: var(--color-cyan);">&gt; NOVA_SYSTEM:</span>
+                                                        <span class="term-content text-blink" style="color: var(--text-primary);">Đang chờ quét tín hiệu sinh lý...</span>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -498,41 +486,53 @@
 
                                 <!-- SlideType: reflection (Exit Card Phase 7) -->
                                 <div class="workspace-sub hidden" id="sub-workspace-reflection">
-                                    <div class="action-reflection-container">
-                                        <div class="reflection-exit-card-preview">
-                                            <div class="exit-card-header">
-                                                <i data-lucide="shield-check"></i>
-                                                <span>THẺ THÁM TỬ TỰ CHỦ CÁ NHÂN (C3-A)</span>
-                                            </div>
-                                            <div class="exit-card-body">
-                                                <div class="card-field">
-                                                    <span class="label">Họ tên thám tử:</span>
-                                                    <input type="text" id="exitStudentName" placeholder="Ghi nhận họ tên thám tử..." class="exit-input" />
-                                                </div>
-                                                <div class="card-field">
-                                                    <span class="label">Lực kéo đám đông lớn nhất đang tác động lên tôi gần đây:</span>
-                                                    <input type="text" id="exitPersonalForce" placeholder="Nhập lực kéo S/I/N..." class="exit-input" />
-                                                </div>
-                                                <div class="card-field">
-                                                    <span class="label">2 Câu hỏi tự vấn thiết lập khi dừng 3 giây tự vệ:</span>
-                                                    <textarea id="exitQuestions" rows="2" placeholder="Ví dụ: Lựa chọn này phục vụ mong muốn của mình hay sợ bị ghét? ..." class="exit-input"></textarea>
-                                                </div>
-                                                <div class="signature-section">
-                                                    <span class="label">Chữ ký cam kết tự chủ thầm lặng:</span>
-                                                    <div class="canvas-wrap">
-                                                        <canvas id="sigCanvas" width="300" height="75"></canvas>
-                                                        <button class="clear-sig-btn" id="btnClearSig"><i data-lucide="rotate-ccw"></i></button>
-                                                    </div>
-                                                </div>
+                                    <div class="action-reflection-container visual-split-grid" style="align-items: stretch;">
+                                        <!-- Left Column: Cinematic Reflection Pod Illustration (60% width) -->
+                                        <div class="game-visual-column">
+                                            <div class="visual-art-frame" style="position: relative;">
+                                                <img src="assets/reflection_pod_env.png" alt="Quiet Reflection Zen Pod" class="scenario-art-image" style="width: 100%; height: 100%; object-fit: cover;" />
+                                                
+                                                <!-- Overlay Silent Timer on the image -->
+                                                <div class="timer-display-silent" id="silentTimer" style="position: absolute; top: 20px; right: 20px; font-family: 'Fira Code', monospace; font-size: 20px; font-weight: bold; color: var(--color-yellow); background: rgba(0,0,0,0.6); padding: 5px 12px; border-radius: 6px; border: 1px solid var(--color-yellow); text-shadow: 0 0 10px rgba(234, 179, 8, 0.5);">05:00</div>
                                             </div>
                                         </div>
                                         
-                                        <div class="silent-telemetry-box">
-                                            <div class="pulse-silent-ring"></div>
-                                            <div class="timer-display-silent" id="silentTimer">05:00</div>
-                                            <div class="silent-guideline-log">
-                                                <span><i data-lucide="volume-x"></i> KHÔNG GIAN PHẢN TƯ TĨNH LẶNG</span>
-                                                <p>Hãy dành 5 phút viết Thẻ tự chủ C3-A trên worksheet trong im lặng tuyệt đối. Mọi thiết bị phát biểu bị vô hiệu hóa.</p>
+                                        <!-- Right Column: Interactive Exit Card (40% width) -->
+                                        <div class="welcome-hud-details" style="display: flex; flex-direction: column; justify-content: center; gap: 15px; text-align: left; padding: 10px; width: 100%; height: auto;">
+                                            <div class="reflection-exit-card-preview" style="width: 100%; padding: 15px; gap: 10px;">
+                                                <div class="exit-card-header" style="font-size: 11px; margin-bottom: 5px;">
+                                                    <i data-lucide="shield-check"></i>
+                                                    <span>THẺ THÁM TỬ TỰ CHỦ CÁ NHÂN (C3-A)</span>
+                                                </div>
+                                                <div class="exit-card-body" style="display: flex; flex-direction: column; gap: 8px;">
+                                                    <div class="card-field">
+                                                        <span class="label" style="font-size: 9px;">Họ tên thám tử:</span>
+                                                        <input type="text" id="exitStudentName" placeholder="Ghi nhận họ tên thám tử..." class="exit-input" style="font-size: 11px; padding: 6px;" />
+                                                    </div>
+                                                    <div class="card-field">
+                                                        <span class="label" style="font-size: 9px;">Lực kéo đám đông lớn nhất đang tác động lên tôi:</span>
+                                                        <input type="text" id="exitPersonalForce" placeholder="Nhập lực kéo S/I/N..." class="exit-input" style="font-size: 11px; padding: 6px;" />
+                                                    </div>
+                                                    <div class="card-field">
+                                                        <span class="label" style="font-size: 9px;">2 Câu hỏi tự vấn thiết lập ranh giới phòng vệ:</span>
+                                                        <textarea id="exitQuestions" rows="2" placeholder="Lựa chọn này phục vụ mong muốn của mình hay sợ bị ghét?..." class="exit-input" style="font-size: 10px; padding: 6px;"></textarea>
+                                                    </div>
+                                                    <div class="signature-section" style="margin-top: 5px;">
+                                                        <span class="label" style="font-size: 9px;">Chữ ký cam kết tự chủ thầm lặng:</span>
+                                                        <div class="canvas-wrap" style="margin-top: 4px;">
+                                                            <canvas id="sigCanvas" width="300" height="75"></canvas>
+                                                            <button class="clear-sig-btn" id="btnClearSig"><i data-lucide="rotate-ccw"></i></button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="silent-telemetry-box" style="margin: 0; padding: 10px 15px; border-radius: 8px; width: 100%; display: flex; align-items: center; gap: 10px;">
+                                                <div class="pulse-silent-ring" style="width: 10px; height: 10px;"></div>
+                                                <div class="silent-guideline-log" style="font-size: 9px; line-height: 1.3;">
+                                                    <span style="color: var(--color-cyan);"><i data-lucide="volume-x" style="width: 10px; height: 10px; display: inline-block; vertical-align: middle;"></i> KHÔNG GIAN TĨNH LẶNG</span>
+                                                    <p style="margin: 2px 0 0 0; font-size: 8px; color: var(--text-muted);">Hãy dành 5 phút viết Thẻ tự chủ C3-A trên worksheet trong im lặng tuyệt đối.</p>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>

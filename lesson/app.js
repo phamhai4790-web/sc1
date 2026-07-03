@@ -599,39 +599,55 @@ document.querySelectorAll(".option-line-btn").forEach(btn => {
 function resetPuppetInspection() {
     document.querySelectorAll(".puppet-string").forEach(str => str.classList.remove("glow"));
     document.querySelectorAll(".string-tag").forEach(tag => tag.classList.remove("active"));
+    document.querySelectorAll(".puppet-hotspot").forEach(btn => btn.style.boxShadow = "none");
     document.getElementById("puppetDetails").innerHTML = `
-        <div class="inspect-placeholder">
-            <i data-lucide="radio" class="sonar-radar"></i>
-            <p>ĐANG CHỜ PHÂN TÍCH TÍN HIỆU...<br>Học sinh điền Tên Thám tử lên trang bìa Cột 1.</p>
+        <div class="inspect-placeholder" style="text-align: center; padding: 10px;">
+            <i data-lucide="radio" class="sonar-radar" style="width: 24px; height: 24px; color: var(--color-cyan); margin-bottom: 8px;"></i>
+            <p style="font-size: 9px; line-height: 1.3; font-family: 'Fira Code', monospace; color: var(--text-muted);">ĐANG CHỜ PHÂN TÍCH TÍN HIỆU...<br>Thám tử ký tên nhận nhiệm vụ.</p>
         </div>
     `;
     lucide.createIcons();
 }
 
 // Setup inspection click listeners for puppet elements
-document.querySelectorAll(".string-tag").forEach(tag => {
-    tag.addEventListener("click", () => {
-        const factor = tag.id.split("-")[1]; // S, I, or N
-        inspectPuppetString(factor);
+function setupPuppetListeners() {
+    document.querySelectorAll(".string-tag, .puppet-hotspot").forEach(tag => {
+        tag.addEventListener("click", () => {
+            const factor = tag.getAttribute("data-string") || (tag.id ? tag.id.split("-")[1] : null); // S, I, or N
+            if (factor) inspectPuppetString(factor);
+        });
     });
+}
+// Run once on load, and also when slide changes to ensure binding
+document.addEventListener("DOMContentLoaded", () => {
+    setupPuppetListeners();
 });
 
 function inspectPuppetString(factor) {
     // Toggle active state
     document.querySelectorAll(".puppet-string").forEach(str => str.classList.remove("glow"));
     document.querySelectorAll(".string-tag").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".puppet-hotspot").forEach(btn => btn.style.boxShadow = "none");
     
-    document.getElementById(`string-${factor}`).classList.add("glow");
-    document.getElementById(`tag-${factor}`).classList.add("active");
+    const strEl = document.getElementById(`string-${factor}`);
+    if (strEl) strEl.classList.add("glow");
+    
+    const tagEl = document.getElementById(`tag-${factor}`);
+    if (tagEl) tagEl.classList.add("active");
+    
+    const hotspotEl = document.querySelector(`.hotspot-${factor}`);
+    if (hotspotEl) {
+        hotspotEl.style.boxShadow = "0 0 15px currentColor";
+    }
     
     // Get card info
     const card = lessonData.cards.find(c => c.id === `CRD-${factor === 'S' ? 2 : (factor === 'I' ? 1 : 3)}`);
     
     const detailsContainer = document.getElementById("puppetDetails");
     detailsContainer.innerHTML = `
-        <div class="inspection-card">
-            <div class="card-title"><i data-lucide="shield-alert"></i> ${card.title.toUpperCase()}</div>
-            <p class="card-desc">${card.text}</p>
+        <div class="inspection-card" style="padding: 10px; background: rgba(255,255,255,0.01); border-left: 3px solid var(--color-${factor === 'S' ? 'blue' : (factor === 'I' ? 'cyan' : 'red')});">
+            <div class="card-title" style="color: var(--color-${factor === 'S' ? 'blue' : (factor === 'I' ? 'cyan' : 'red')}); font-size: 11px; font-weight: bold;"><i data-lucide="shield-alert" style="width: 12px; height: 12px; display: inline-block; vertical-align: middle;"></i> ${card.title.toUpperCase()}</div>
+            <p class="card-desc" style="font-size: 10px; line-height: 1.4; color: var(--text-primary); margin-top: 8px;">${card.text}</p>
         </div>
     `;
     lucide.createIcons();
@@ -795,33 +811,54 @@ function resetBodyScanner() {
     `;
 }
 
-document.querySelectorAll(".scanner-node").forEach(node => {
-    node.addEventListener("click", () => {
-        const part = node.id.split("-")[1]; // brain, heart, hand-r, hand-l
-        triggerScannerDetails(part);
+// Setup scanner node click listeners
+function setupScannerListeners() {
+    document.querySelectorAll(".scanner-node, .scanner-hotspot-btn").forEach(node => {
+        node.addEventListener("click", () => {
+            const part = node.getAttribute("data-node") || (node.id ? node.id.split("-")[1] : null); // brain, heart, hands
+            if (part) {
+                const normalizedPart = (part === 'hand-r' || part === 'hand-l' || part === 'hand') ? 'hands' : part;
+                triggerScannerDetails(normalizedPart);
+            }
+        });
     });
+}
+document.addEventListener("DOMContentLoaded", () => {
+    setupScannerListeners();
 });
 
 function triggerScannerDetails(part) {
     document.querySelectorAll(".scanner-node").forEach(n => n.classList.remove("active"));
+    document.querySelectorAll(".scanner-hotspot-btn").forEach(btn => btn.style.boxShadow = "none");
+    
+    const brainNode = document.getElementById("node-brain");
+    const heartNode = document.getElementById("node-heart");
+    const handRNode = document.getElementById("node-hand-r");
+    const handLNode = document.getElementById("node-hand-l");
     
     let label = "";
     let alertText = "";
     let dataStream = "";
     
     if (part === 'brain') {
-        document.getElementById("node-brain").classList.add("active");
+        if (brainNode) brainNode.classList.add("active");
+        const btn = document.querySelector(".hotspot-brain");
+        if (btn) btn.style.boxShadow = "0 0 15px #eab308";
         label = "NÃO BỘ (COGNITIVE CENTER)";
         alertText = "Tín hiệu lo âu xã hội (Social rejection fear)";
         dataStream = "Phát hiện xung kích kháng cự sự cô lập. Não bộ gửi tín hiệu phòng thủ, kích hoạt cảm giác lo lắng, ngập ngừng, sợ bị bạn bè đánh giá khác biệt.";
     } else if (part === 'heart') {
-        document.getElementById("node-heart").classList.add("active");
+        if (heartNode) heartNode.classList.add("active");
+        const btn = document.querySelector(".hotspot-heart");
+        if (btn) btn.style.boxShadow = "0 0 15px #ef4444";
         label = "TIM (CARDIO TELEMETRY)";
         alertText = "Rối loạn nhịp tim đột ngột (Tachycardia surge)";
         dataStream = "Nhịp tim tăng vọt lên 110 bpm. Hormones Cortisol tăng nhanh do áp lực đi ngược đa số 91%. Lồng ngực co thắt nhẹ.";
     } else {
-        document.getElementById("node-hand-r").classList.add("active");
-        document.getElementById("node-hand-l").classList.add("active");
+        if (handRNode) handRNode.classList.add("active");
+        if (handLNode) handLNode.classList.add("active");
+        const btn = document.querySelector(".hotspot-hand");
+        if (btn) btn.style.boxShadow = "0 0 15px #06b6d4";
         label = "BÀN TAY (TACTILE REFLEX)";
         alertText = "Đổ mồ hôi/Ngập ngừng cơ học (Tactile hesitation)";
         dataStream = "Ngón tay cầm bút khoanh đáp án ngập ngừng mất 3 giây. Đổ mồ hôi trộm bàn tay, rụt tay lại để tránh bị lộ lựa chọn khác biệt.";
