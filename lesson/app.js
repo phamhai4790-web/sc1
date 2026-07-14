@@ -684,9 +684,9 @@ function loadGameScenario(idx) {
     const imgEl = document.getElementById("gameScenarioImg");
     if (imgEl) {
         if (idx === 1) {
-            imgEl.src = "assets/sneaker_trend_pressure.png";
+            imgEl.src = "assets/sneaker_trend_pressure.png?v=2";
         } else {
-            imgEl.src = "assets/hallway_peer_pressure.png";
+            imgEl.src = "assets/hallway_peer_pressure.png?v=2";
         }
     }
     
